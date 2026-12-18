@@ -32,7 +32,7 @@
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Changa+One:ital@0;1&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Changa+One:ital@0;1&family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="slots.css?v=8">
     <link rel="stylesheet" href="slots-mobile.css?v=2">
@@ -41,7 +41,6 @@
         html.slots-embedded body,
         html.slots-embedded .slots-page { padding-top: 0 !important; margin-top: 0 !important; }
         html.slots-embedded .slots-container { padding-top: 0 !important; }
-        html.slots-embedded .slot-machine-wrapper { grid-template-rows: auto 1fr auto !important; gap: 0 !important; }
     </style>
     <style id="slots-mobile-inline">
 /* Force full width in embedded/mobile – no media query so it always wins. Use 100% so we fill the iframe. */
@@ -84,24 +83,7 @@ body.slots-page .slot-machine-main .reels-container {
   min-width: 100% !important;
   box-sizing: border-box !important;
 }
-@media (max-width:768px){
-body.slots-page .slot-machine-wrapper{display:grid!important;grid-template-rows:minmax(0,1fr) minmax(0,1fr) auto!important;gap:0 2px!important;row-gap:0!important;height:100%!important;min-height:0!important}
-body.slots-page .slot-machine-wrapper .game-stats-bar{align-self:start!important;flex-shrink:0!important}
-body.slots-page .slot-machine-wrapper .slot-machine-main{height:100%!important;min-height:0!important;max-height:100%!important;flex:1 1 0!important}
-body.slots-page .slot-machine-wrapper .controls-panel{align-self:end!important;padding:4px 6px 4px!important;flex:none!important;min-height:0!important;height:auto!important}
-}
     </style>
-    <script src="https://unpkg.com/@solana/web3.js@latest/lib/index.iife.min.js"></script>
-    <script type="module">
-        // Load SPL token library dynamically
-        import('https://esm.sh/@solana/spl-token@0.3.9').then(splToken => {
-            window.splToken = splToken;
-            // Dispatch event when loaded
-            window.dispatchEvent(new Event('splTokenLoaded'));
-        }).catch(err => {
-            console.error('Failed to load SPL token library:', err);
-        });
-    </script>
 </head>
 <body class="slots-page" style="width:100%;max-width:100%;margin:0;padding:0;">
     <!-- Landscape Orientation Prompt -->
@@ -154,111 +136,82 @@ body.slots-page .slot-machine-wrapper .controls-panel{align-self:end!important;p
     </nav>
 
     <!-- Slot Machine Container -->
-    <div class="slots-container" style="width:100%;max-width:none;min-width:100%;margin:0;padding:0;box-sizing:border-box;">
-        <div class="slot-machine-wrapper" style="width:100%;max-width:none;min-width:100%;box-sizing:border-box;">
-            <!-- Game Stats -->
-            <div class="game-stats-bar">
-                <!-- Game Totals Header -->
-                <div class="game-totals-header">
-                    <span class="game-totals-header-text">GAME TOTALS</span>
+    <div class="slots-container">
+        <div class="slot-machine-wrapper">
+            <div class="cabinet" id="slot-cabinet">
+                <div class="cabinet-marquee">
+                    <span class="cabinet-lights" aria-hidden="true"></span>
+                    <span class="cabinet-title">BUX SLOTS</span>
+                    <button type="button" id="cabinet-info-btn" class="cabinet-icon-btn" aria-expanded="false" aria-controls="cabinet-info">Info</button>
                 </div>
-                <!-- Grand Totals (Universal Stats) -->
-                <div class="grand-totals-row">
-                    <div class="grand-total-item">
-                        <span class="grand-total-label">SPINS</span>
-                        <span id="grand-total-spins" class="grand-total-value">0</span>
-                    </div>
-                    <div class="grand-total-item">
-                        <span class="grand-total-label">WON</span>
-                        <span id="grand-total-won" class="grand-total-value">0</span>
-                    </div>
-                </div>
-                <!-- Horizontal divider under Grand Totals -->
-                <div class="game-totals-divider"></div>
-                <!-- Player Stats Grid -->
-                <div class="game-stats-grid">
-                    <!-- Top Left: Balance -->
-                    <div class="stat-item">
-                        <span class="stat-label">Balance:</span>
-                        <span id="xma-balance" class="stat-value">0.00</span>
-                    </div>
-                    <!-- Top Right: Total Won -->
-                    <div class="stat-item">
-                        <span class="stat-label">Total Won:</span>
-                        <span id="total-won" class="stat-value">0.00</span>
-                    </div>
-                    <!-- Bottom Left: Spins Remaining -->
-                    <div class="stat-item">
-                        <span class="stat-label">Spins Remaining:</span>
-                        <span id="spins-remaining" class="stat-value">0</span>
-                    </div>
-                    <!-- Bottom Right: Buttons -->
-                    <div class="stat-item stat-item-buttons">
-                        <button id="prize-structure-btn-desktop" class="btn-win-percent-desktop">win %</button>
-                        <button id="leaderboard-btn-desktop" class="btn-leaderboard-desktop" title="Leaderboard">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M6.5,12h-4a.5.5,0,0,0-.5.5V20H7V12.5A.5.5,0,0,0,6.5,12Z" fill="currentColor"/>
-                                <path d="M14,4H10a.5.5,0,0,0-.5.5V20h5V4.5A.5.5,0,0,0,14,4Z" fill="currentColor"/>
-                                <path d="M21.5,8h-4a.5.5,0,0,0-.5.5V20h5V8.5A.5.5,0,0,0,21.5,8Z" fill="currentColor"/>
-                            </svg>
-                        </button>
-                    </div>
-                </div>
-            </div>
 
-            <!-- Slot Machine -->
-            <div class="slot-machine-main">
-                <div class="reels-container">
-                    <div class="reel-wrapper">
-                        <div class="reel" id="reel-1">
-                            <div class="reel-strip">
-                                <!-- Symbols will be generated by JS -->
-                            </div>
-                        </div>
+                <div id="cabinet-info" class="cabinet-info" hidden>
+                    <div class="cabinet-info-stat">
+                        <span>All spins</span>
+                        <span id="grand-total-spins">0</span>
                     </div>
-                    <div class="reel-wrapper">
-                        <div class="reel" id="reel-2">
-                            <div class="reel-strip">
-                                <!-- Symbols will be generated by JS -->
-                            </div>
-                        </div>
+                    <div class="cabinet-info-stat">
+                        <span>All won</span>
+                        <span id="grand-total-won">0</span>
                     </div>
-                    <div class="reel-wrapper">
-                        <div class="reel" id="reel-3">
-                            <div class="reel-strip">
-                                <!-- Symbols will be generated by JS -->
-                            </div>
-                        </div>
-                    </div>
+                    <button id="prize-structure-btn-desktop" class="cabinet-chip" type="button">Paytable</button>
+                    <button id="prize-structure-btn" class="cabinet-chip" type="button">Paytable</button>
+                    <button id="leaderboard-btn-desktop" class="cabinet-chip" type="button">Leaderboard</button>
                 </div>
-                
-                <!-- Mobile Stats Sidebar -->
-                <div class="mobile-stats-sidebar">
-                    <div class="mobile-stat-item">
-                        <span class="mobile-stat-label">Balance: </span><span id="mobile-xma-balance" class="mobile-stat-value">0.00</span>
-                    </div>
-                    <div class="mobile-stat-item">
-                        <span class="mobile-stat-label">Spins Remaining: </span><span id="mobile-spins-remaining" class="mobile-stat-value">0</span>
-                    </div>
-                    <div class="mobile-stat-item">
-                        <span class="mobile-stat-label">Total Won: </span><span id="mobile-total-won" class="mobile-stat-value">0.00</span>
-                    </div>
-                    <button id="prize-structure-btn" class="btn-win-percent">win %</button>
-                </div>
-                
-                <!-- Win Display -->
-                <div id="win-display" class="win-display" style="display: none;">
-                    <h2 id="win-message"></h2>
-                    <p id="win-amount"></p>
-                </div>
-            </div>
 
-            <!-- Controls -->
-            <div class="controls-panel">
-                <div class="inputs-row">
-                    <div class="control-group">
-                        <label for="cost-per-spin">Cost Per Spin:</label>
-                        <select id="cost-per-spin" class="control-select" title="Cost per spin">
+                <div class="cabinet-hud">
+                    <div class="readout">
+                        <span class="readout-label">Balance</span>
+                        <span id="xma-balance" class="readout-value">0.00</span>
+                    </div>
+                    <div class="readout">
+                        <span class="readout-label">Spins</span>
+                        <span id="spins-remaining" class="readout-value">0</span>
+                    </div>
+                    <div class="readout readout-win">
+                        <span class="readout-label">To collect</span>
+                        <span id="total-won" class="readout-value">0.00</span>
+                    </div>
+                </div>
+                <span id="mobile-xma-balance" hidden>0.00</span>
+                <span id="mobile-spins-remaining" hidden>0</span>
+                <span id="mobile-total-won" hidden>0.00</span>
+
+                <div class="slot-machine-main cabinet-stage">
+                    <div class="reels-bezel">
+                        <div class="reels-container">
+                            <div class="reel-wrapper">
+                                <div class="reel" id="reel-1"><div class="reel-strip"></div></div>
+                            </div>
+                            <div class="reel-wrapper">
+                                <div class="reel" id="reel-2"><div class="reel-strip"></div></div>
+                            </div>
+                            <div class="reel-wrapper">
+                                <div class="reel" id="reel-3"><div class="reel-strip"></div></div>
+                            </div>
+                        </div>
+                        <div class="reels-glass" aria-hidden="true"></div>
+                        <div id="win-display" class="win-display" style="display: none;">
+                            <h2 id="win-message"></h2>
+                            <p id="win-amount"></p>
+                        </div>
+                    </div>
+                    <div class="spin-dock">
+                        <button id="spin-button" class="btn btn-spin spin-orb" type="button" disabled>SPIN</button>
+                        <span class="spin-hint">Click again to autospin</span>
+                    </div>
+                </div>
+
+                <div class="cabinet-rail">
+                    <div class="stepper" data-select="cost-per-spin">
+                        <label class="sr-only" for="cost-per-spin">Cost per spin</label>
+                        <button type="button" class="stepper-btn" data-dir="-1" aria-label="Lower bet">−</button>
+                        <div class="stepper-readout">
+                            <span class="stepper-kicker">Bet</span>
+                            <span class="stepper-value" id="cost-per-spin-label">100</span>
+                        </div>
+                        <button type="button" class="stepper-btn" data-dir="1" aria-label="Raise bet">+</button>
+                        <select id="cost-per-spin" class="control-select stepper-native" title="Cost per spin">
                             <option value="100">100</option>
                             <option value="200">200</option>
                             <option value="300">300</option>
@@ -271,10 +224,15 @@ body.slots-page .slot-machine-wrapper .controls-panel{align-self:end!important;p
                             <option value="1000">1000</option>
                         </select>
                     </div>
-                    
-                    <div class="control-group">
-                        <label for="number-of-spins">Number of Spins:</label>
-                        <select id="number-of-spins" class="control-select" title="Spins per purchase">
+                    <div class="stepper" data-select="number-of-spins">
+                        <label class="sr-only" for="number-of-spins">Number of spins</label>
+                        <button type="button" class="stepper-btn" data-dir="-1" aria-label="Fewer spins">−</button>
+                        <div class="stepper-readout">
+                            <span class="stepper-kicker">Buy</span>
+                            <span class="stepper-value" id="number-of-spins-label">10</span>
+                        </div>
+                        <button type="button" class="stepper-btn" data-dir="1" aria-label="More spins">+</button>
+                        <select id="number-of-spins" class="control-select stepper-native" title="Spins per purchase">
                             <option value="10">10</option>
                             <option value="20">20</option>
                             <option value="30">30</option>
@@ -282,12 +240,10 @@ body.slots-page .slot-machine-wrapper .controls-panel{align-self:end!important;p
                             <option value="50">50</option>
                         </select>
                     </div>
-                </div>
-
-                <div class="button-group">
-                    <button id="purchase-spins" class="btn btn-primary" disabled>BUY</button>
-                    <button id="spin-button" class="btn btn-spin" disabled>SPIN</button>
-                    <button id="withdraw-button" class="btn btn-withdraw" disabled>COLLECT</button>
+                    <div class="rail-actions">
+                        <button id="purchase-spins" class="rail-btn rail-buy" type="button" disabled>Buy</button>
+                        <button id="withdraw-button" class="rail-btn rail-collect" type="button" disabled>Collect</button>
+                    </div>
                 </div>
             </div>
         </div>
@@ -371,12 +327,12 @@ body.slots-page .slot-machine-wrapper .controls-panel{align-self:end!important;p
                 document.body.style.width = w + 'px';
                 document.body.style.minWidth = w + 'px';
                 document.body.style.maxWidth = w + 'px';
-                ['.slots-container','.slot-machine-wrapper','.slot-machine-main','.reels-container'].forEach(function(sel){
+                ['.slots-container'].forEach(function(sel){
                     var el = document.querySelector(sel);
                     if(el){
-                        el.style.width = w + 'px';
-                        el.style.minWidth = w + 'px';
-                        el.style.maxWidth = w + 'px';
+                        el.style.width = '100%';
+                        el.style.minWidth = '0';
+                        el.style.maxWidth = 'none';
                     }
                 });
             }
@@ -389,7 +345,64 @@ body.slots-page .slot-machine-wrapper .controls-panel{align-self:end!important;p
             window.addEventListener('orientationchange', function(){ setTimeout(forceFullWidth, 100); });
         })();
     </script>
+    <script>
+        (function () {
+            function syncSlotSteppers() {
+                ['cost-per-spin', 'number-of-spins'].forEach(function (id) {
+                    var sel = document.getElementById(id);
+                    var label = document.getElementById(id + '-label');
+                    if (!sel || !label) return;
+                    var opt = sel.options[sel.selectedIndex];
+                    label.textContent = opt ? opt.textContent : sel.value;
+                });
+            }
+            window.syncSlotSteppers = syncSlotSteppers;
+
+            document.querySelectorAll('.stepper').forEach(function (step) {
+                var sel = document.getElementById(step.getAttribute('data-select'));
+                if (!sel) return;
+                step.querySelectorAll('.stepper-btn').forEach(function (btn) {
+                    btn.addEventListener('click', function () {
+                        var next = sel.selectedIndex + Number(btn.getAttribute('data-dir'));
+                        if (next < 0 || next >= sel.options.length) return;
+                        sel.selectedIndex = next;
+                        sel.dispatchEvent(new Event('change', { bubbles: true }));
+                        syncSlotSteppers();
+                    });
+                });
+                if (window.MutationObserver) {
+                    new MutationObserver(syncSlotSteppers).observe(sel, {
+                        childList: true,
+                        subtree: true,
+                        characterData: true
+                    });
+                }
+            });
+
+            var infoBtn = document.getElementById('cabinet-info-btn');
+            var info = document.getElementById('cabinet-info');
+            if (infoBtn && info) {
+                infoBtn.addEventListener('click', function () {
+                    var open = info.hasAttribute('hidden');
+                    if (open) info.removeAttribute('hidden');
+                    else info.setAttribute('hidden', '');
+                    infoBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+                });
+            }
+            syncSlotSteppers();
+        })();
+    </script>
+    <link rel="stylesheet" href="slots-cabinet.css?v=3">
+    <script src="https://unpkg.com/@solana/web3.js@latest/lib/index.iife.min.js"></script>
+    <script type="module">
+        import('https://esm.sh/@solana/spl-token@0.3.9').then(splToken => {
+            window.splToken = splToken;
+            window.dispatchEvent(new Event('splTokenLoaded'));
+        }).catch(err => {
+            console.error('Failed to load SPL token library:', err);
+        });
+    </script>
     <script src="casino-player.js"></script>
-    <script src="slots.js"></script>
+    <script src="slots.js?v=9"></script>
 </body>
 </html>

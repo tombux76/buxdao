@@ -1052,12 +1052,10 @@ function updateSpinButtonText() {
     const spinBtn = document.getElementById('spin-button');
     if (!spinBtn) return;
     
-    if (isSpinning) {
-        spinBtn.innerHTML = 'SPINNING<br><span class="spin-button-subtitle">CLICK TO STOP AUTOSPIN</span>';
-    } else if (isAutoSpinning) {
-        spinBtn.innerHTML = 'SPINNING<br><span class="spin-button-subtitle">CLICK TO STOP AUTOSPIN</span>';
+    if (isSpinning || isAutoSpinning) {
+        spinBtn.textContent = 'STOP';
     } else {
-        spinBtn.innerHTML = 'SPIN<br><span class="spin-button-subtitle">CLICK FOR AUTOSPIN</span>';
+        spinBtn.textContent = 'SPIN';
     }
 }
 
@@ -1102,10 +1100,14 @@ function calculateWin(results, bet) {
             totalWon += win;
             winMessage.textContent = `${win.toLocaleString()} ${getTokenLabel()}`;
             winDisplay.style.display = 'block';
-            
+            setReelWin(true);
+
             setTimeout(() => {
                 winDisplay.style.display = 'none';
+                setReelWin(false);
             }, 3000);
+        } else {
+            setReelWin(false);
         }
     }
     // No popup for losses - just update display silently
@@ -1468,6 +1470,16 @@ function updateDisplay() {
     if (mobileBalance) mobileBalance.textContent = `${xmaBalance.toFixed(2)} ${label}`;
     if (mobileSpins) mobileSpins.textContent = spinsRemaining;
     if (mobileWon) mobileWon.textContent = `${totalWon.toFixed(2)} ${label}`;
+    if (typeof window.syncSlotSteppers === 'function') window.syncSlotSteppers();
+}
+
+function setReelWin(on) {
+    const cabinet = document.getElementById('slot-cabinet');
+    if (cabinet) cabinet.classList.toggle('is-win', on);
+    for (let i = 1; i <= 3; i++) {
+        const reel = document.getElementById(`reel-${i}`);
+        if (reel) reel.classList.toggle('is-win', on);
+    }
 }
 
 // Setup Prize Modal
@@ -1799,6 +1811,7 @@ async function loadPlayerData() {
                 const restored = Math.min(1000, Math.max(100, Number(data.costPerSpin)));
                 const nearest = costOptions.reduce((a, b) => Math.abs(b - restored) < Math.abs(a - restored) ? b : a);
                 costPerSpinSelect.value = String(nearest);
+                if (typeof window.syncSlotSteppers === 'function') window.syncSlotSteppers();
                 console.log('Restored cost per spin:', costPerSpinSelect.value);
             }
         }
