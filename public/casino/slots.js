@@ -9,6 +9,9 @@ const SYMBOL_NAMES = ['Grapes', 'Cherry', 'Lemon', 'Orange', 'Watermelon', 'Star
 // Index matches SYMBOL_NAMES array: [Grapes, Cherry, Lemon, Orange, Watermelon, Star, Diamond, Seven]
 // Each symbol has unique rarity:
 const SYMBOL_COUNTS = [8, 7, 6, 5, 4, 3, 2, 1]; // Total = 36
+const REEL_STRIP_LENGTH = 36;
+const REEL_VISIBLE_ROWS = 3;
+const REEL_STRIP_COPIES = 3;
 // Rarities: Grapes 22.2%, Cherry 19.4%, Lemon 16.7%, Orange 13.9%, Watermelon 11.1%, Star 8.3%, Diamond 5.6%, Seven 2.8%
 
 // Payout multipliers for 3-of-a-kind (based on 100 per spin, targeting 80% RTP)
@@ -283,54 +286,12 @@ function initializeReels() {
                 reelHeight = Math.max(reel.offsetHeight || reelHeight, 200);
             }
             
-            // Create reel with fixed symbol order (same on all reels, no consecutive repeats)
-            // Each reel has 36 symbols matching SYMBOL_COUNTS distribution
-            const numSymbols = 36;
-            
-            // Use the pre-created fixed order (same for all reels)
-            if (!FIXED_REEL_ORDER) {
-                FIXED_REEL_ORDER = createFixedReelOrder();
-            }
-            
-            // Create symbols in the strip using the fixed order
-            for (let j = 0; j < numSymbols; j++) {
-                const symbol = document.createElement('div');
-                symbol.className = 'reel-symbol';
-                const symbolIndex = FIXED_REEL_ORDER[j];
-                // Map symbol index to image number: 0 (Grapes, smallest win) -> 1.png, 7 (Seven, biggest win) -> 8.png
-                const imageNumber = symbolIndex + 1;
-                const basePath = getSymbolsBasePath();
-                const img = document.createElement('img');
-                img.src = `${basePath}${imageNumber}.png`;
-                img.alt = ''; // Empty alt to prevent text fallback
-                img.className = 'symbol-image';
-                img.onerror = function() {
-                    console.error(`Failed to load image: ${img.src}`);
-                    this.style.display = 'none';
-                };
-                symbol.appendChild(img);
-                symbol.dataset.symbolIndex = symbolIndex; // Store symbol index for win calculation
-                symbol.style.height = `${reelHeight}px`;
-                strip.appendChild(symbol);
-            }
-            
-            // Set strip height
-            strip.style.height = `${numSymbols * reelHeight}px`;
-            strip.dataset.unitHeight = String(reelHeight);
-            
-            // Position to show:
-            // - Bottom half of symbol 17 (visible in top 50% of reel: 0 to reelHeight/2)
-            // - Full symbol 18 (visible in center: reelHeight/2 is the center)
-            // - Top half of symbol 19 (visible in bottom 50% of reel: reelHeight/2 to reelHeight)
-            // Symbol 18's center should be at reelHeight/2 (center of visible reel)
-            // Symbol 18's center in strip is at: (centerIndex * reelHeight) + (reelHeight / 2)
-            // To position it at reelHeight/2: offset = -(centerIndex * reelHeight)
-            const centerIndex = 18;
-            const offset = -(centerIndex * reelHeight);
+            const symbolHeight = fillReelStrip(strip, reelHeight);
+            const offset = reelOffsetForPosition(18, symbolHeight, reelHeight);
             strip.style.transform = `translateY(${offset}px)`;
             strip.style.transition = 'none';
             
-            console.log(`Reel ${i} initialized: height=${reelHeight}, offset=${offset}, should show symbol ${centerIndex} centered`);
+            console.log(`Reel ${i} initialized: height=${reelHeight}, symbol=${symbolHeight}, offset=${offset}, center=18`);
         }
     }, 200);
 }
@@ -920,16 +881,58 @@ function readStripTranslateY(strip) {
     }
 }
 
+function symbolHeightForReel(reelHeight) {
+    return reelHeight / REEL_VISIBLE_ROWS;
+}
+
+function reelOffsetForPosition(targetPosition, symbolHeight, reelHeight) {
+    const stripIndex = targetPosition + REEL_STRIP_LENGTH;
+    return ((reelHeight - symbolHeight) / 2) - (stripIndex * symbolHeight);
+}
+
+function fillReelStrip(strip, reelHeight) {
+    const symbolHeight = symbolHeightForReel(reelHeight);
+    if (!FIXED_REEL_ORDER) {
+        FIXED_REEL_ORDER = createFixedReelOrder();
+    }
+    strip.innerHTML = '';
+    const basePath = getSymbolsBasePath();
+    for (let copy = 0; copy < REEL_STRIP_COPIES; copy++) {
+        for (let j = 0; j < REEL_STRIP_LENGTH; j++) {
+            const symbol = document.createElement('div');
+            symbol.className = 'reel-symbol';
+            const symbolIndex = FIXED_REEL_ORDER[j];
+            const img = document.createElement('img');
+            img.src = `${basePath}${symbolIndex + 1}.png`;
+            img.alt = '';
+            img.className = 'symbol-image';
+            img.onerror = function() {
+                console.error(`Failed to load image: ${img.src}`);
+                this.style.display = 'none';
+            };
+            symbol.appendChild(img);
+            symbol.dataset.symbolIndex = symbolIndex;
+            symbol.style.height = `${symbolHeight}px`;
+            strip.appendChild(symbol);
+        }
+    }
+    const count = REEL_STRIP_LENGTH * REEL_STRIP_COPIES;
+    strip.style.height = `${count * symbolHeight}px`;
+    strip.dataset.unitHeight = String(symbolHeight);
+    return symbolHeight;
+}
+
 function syncReelStripMetrics(reel, strip) {
     const reelHeight = Math.round(reel.getBoundingClientRect().height) || reel.offsetHeight;
     if (!reelHeight) return 0;
+    const symbolHeight = symbolHeightForReel(reelHeight);
     strip.querySelectorAll('.reel-symbol').forEach((symbol) => {
-        symbol.style.height = `${reelHeight}px`;
+        symbol.style.height = `${symbolHeight}px`;
     });
-    const count = strip.querySelectorAll('.reel-symbol').length || 36;
-    strip.style.height = `${count * reelHeight}px`;
-    strip.dataset.unitHeight = String(reelHeight);
-    return reelHeight;
+    const count = strip.querySelectorAll('.reel-symbol').length || (REEL_STRIP_LENGTH * REEL_STRIP_COPIES);
+    strip.style.height = `${count * symbolHeight}px`;
+    strip.dataset.unitHeight = String(symbolHeight);
+    return symbolHeight;
 }
 
 function freezeStripTransform(strip) {
@@ -1070,11 +1073,12 @@ function stopReel(reelNum, targetPosition) {
     reel.classList.add('stopping');
     freezeStripTransform(strip);
 
-    const reelHeight =
+    const reelHeight = Math.round(reel.getBoundingClientRect().height) || reel.offsetHeight;
+    const symbolHeight =
         syncReelStripMetrics(reel, strip) ||
         parseFloat(strip.dataset.unitHeight || '0') ||
-        reel.offsetHeight;
-    const offset = -(targetPosition * reelHeight);
+        symbolHeightForReel(reelHeight);
+    const offset = reelOffsetForPosition(targetPosition, symbolHeight, reelHeight);
 
     requestAnimationFrame(() => {
         strip.style.transition = 'transform 0.5s ease-out';
