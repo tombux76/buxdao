@@ -5,6 +5,60 @@ body.slots-page {
     color: #f6f1e4;
 }
 
+body.slots-page .navbar,
+body.slots-page .slots-container {
+    visibility: hidden;
+}
+
+body.slots-page.slots-ready .navbar,
+body.slots-page.slots-ready .slots-container {
+    visibility: visible;
+}
+
+.slots-loader {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #07060c;
+}
+
+body.slots-ready .slots-loader {
+    display: none;
+}
+
+.slots-loader-card {
+    width: min(280px, 70vw);
+    text-align: center;
+}
+
+.slots-loader-label {
+    margin-bottom: 12px;
+    font-family: "Orbitron", sans-serif;
+    font-size: 13px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #ffe7a3;
+}
+
+.slots-loader-track {
+    height: 8px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: rgba(255, 231, 163, 0.16);
+    border: 1px solid rgba(232, 196, 110, 0.35);
+}
+
+.slots-loader-bar {
+    width: 0%;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #e0a83a, #ffe7a3);
+    transition: width 0.15s linear;
+}
+
 html.slots-embedded body.slots-page {
     padding-top: 56px !important;
 }

@@ -82,6 +82,39 @@ function getSymbolsBasePath() {
     return '/images/bux-slots/';
 }
 
+function setLoaderProgress(done, total) {
+    const bar = document.getElementById('slots-loader-bar');
+    if (bar) bar.style.width = `${Math.round((done / total) * 100)}%`;
+}
+
+function preloadReelImages() {
+    const base = getSymbolsBasePath();
+    const total = 8;
+    let done = 0;
+    setLoaderProgress(0, total);
+    const jobs = [];
+    for (let n = 1; n <= total; n++) {
+        jobs.push(new Promise(function (resolve) {
+            const img = new Image();
+            const finish = function () {
+                done += 1;
+                setLoaderProgress(done, total);
+                resolve();
+            };
+            img.onload = function () {
+                if (img.decode) {
+                    img.decode().then(finish).catch(finish);
+                } else {
+                    finish();
+                }
+            };
+            img.onerror = finish;
+            img.src = `${base}${n}.png`;
+        }));
+    }
+    return Promise.all(jobs);
+}
+
 function updatePrizeModalSymbols() {
     const base = getSymbolsBasePath();
     document.querySelectorAll('.prize-symbol-image').forEach(function (img) {
@@ -203,6 +236,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Create fixed reel order once (same for all reels)
     FIXED_REEL_ORDER = createFixedReelOrder();
+    preloadReelImages().then(function () {
+        initializeReels(function () {
+            layoutSlotReels();
+            document.body.classList.add('slots-ready');
+        });
+    });
     
     checkOrientation();
     
@@ -215,7 +254,6 @@ document.addEventListener('DOMContentLoaded', () => {
         setupPrizeModal();
         setupLeaderboardModal();
         setupBackgroundMusic();
-        initializeReels();
         loadGameStats(); // Load grand totals
         
         // Set default cost per spin (100) and number of spins (10)
@@ -263,7 +301,7 @@ function checkOrientation() {
 }
 
 // Initialize Reels
-function initializeReels() {
+function initializeReels(done) {
     // Wait for DOM to be fully rendered and layout to be calculated
     setTimeout(() => {
         for (let i = 1; i <= 3; i++) {
@@ -301,6 +339,7 @@ function initializeReels() {
             strip.style.transform = `translateY(${offset}px)`;
             strip.style.transition = 'none';
         }
+        if (typeof done === 'function') done();
     }, 200);
 }
 

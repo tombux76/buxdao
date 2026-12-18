@@ -33,10 +33,30 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Changa+One:ital@0;1&family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="preload" as="image" href="/images/bux-slots/1.png">
+    <link rel="preload" as="image" href="/images/bux-slots/2.png">
+    <link rel="preload" as="image" href="/images/bux-slots/3.png">
+    <link rel="preload" as="image" href="/images/bux-slots/4.png">
+    <link rel="preload" as="image" href="/images/bux-slots/5.png">
+    <link rel="preload" as="image" href="/images/bux-slots/6.png">
+    <link rel="preload" as="image" href="/images/bux-slots/7.png">
+    <link rel="preload" as="image" href="/images/bux-slots/8.png">
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="slots.css?v=8">
     <link rel="stylesheet" href="slots-mobile.css?v=2">
     <style>
+        body.slots-page .navbar,
+        body.slots-page .slots-container { visibility: hidden; }
+        .slots-loader {
+            position: fixed;
+            inset: 0;
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #07060c;
+            color: #ffe7a3;
+        }
         html.slots-embedded .navbar { display: none !important; }
         html.slots-embedded body,
         html.slots-embedded .slots-page { padding-top: 0 !important; margin-top: 0 !important; }
@@ -86,6 +106,14 @@ body.slots-page .slot-machine-main .reels-container {
     </style>
 </head>
 <body class="slots-page" style="width:100%;max-width:100%;margin:0;padding:0;">
+    <div id="slots-loader" class="slots-loader" role="status" aria-live="polite">
+        <div class="slots-loader-card">
+            <div class="slots-loader-label">Loading</div>
+            <div class="slots-loader-track">
+                <div id="slots-loader-bar" class="slots-loader-bar"></div>
+            </div>
+        </div>
+    </div>
     <!-- Landscape Orientation Prompt -->
     <div id="orientation-prompt" class="orientation-prompt">
         <div class="orientation-content">
@@ -380,7 +408,7 @@ body.slots-page .slot-machine-main .reels-container {
             syncSlotSteppers();
         })();
     </script>
-    <link rel="stylesheet" href="slots-cabinet.css?v=9">
+    <link rel="stylesheet" href="slots-cabinet.css?v=10">
     <script src="https://unpkg.com/@solana/web3.js@latest/lib/index.iife.min.js"></script>
     <script type="module">
         import('https://esm.sh/@solana/spl-token@0.3.9').then(splToken => {
@@ -391,6 +419,6 @@ body.slots-page .slot-machine-main .reels-container {
         });
     </script>
     <script src="casino-player.js"></script>
-    <script src="slots.js?v=12"></script>
+    <script src="slots.js?v=13"></script>
 </body>
 </html>
