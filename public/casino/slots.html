@@ -139,13 +139,7 @@ body.slots-page .slot-machine-main .reels-container {
     <div class="slots-container">
         <div class="slot-machine-wrapper">
             <div class="cabinet" id="slot-cabinet">
-                <div class="cabinet-marquee">
-                    <span class="cabinet-lights" aria-hidden="true"></span>
-                    <span class="cabinet-title">BUX SLOTS</span>
-                    <button type="button" id="cabinet-info-btn" class="cabinet-icon-btn" aria-expanded="false" aria-controls="cabinet-info">Info</button>
-                </div>
-
-                <div id="cabinet-info" class="cabinet-info" hidden>
+                <div id="cabinet-info" class="cabinet-info">
                     <div class="cabinet-info-stat">
                         <span>All spins</span>
                         <span id="grand-total-spins">0</span>
@@ -383,20 +377,10 @@ body.slots-page .slot-machine-main .reels-container {
                 }
             });
 
-            var infoBtn = document.getElementById('cabinet-info-btn');
-            var info = document.getElementById('cabinet-info');
-            if (infoBtn && info) {
-                infoBtn.addEventListener('click', function () {
-                    var open = info.hasAttribute('hidden');
-                    if (open) info.removeAttribute('hidden');
-                    else info.setAttribute('hidden', '');
-                    infoBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-                });
-            }
             syncSlotSteppers();
         })();
     </script>
-    <link rel="stylesheet" href="slots-cabinet.css?v=8">
+    <link rel="stylesheet" href="slots-cabinet.css?v=9">
     <script src="https://unpkg.com/@solana/web3.js@latest/lib/index.iife.min.js"></script>
     <script type="module">
         import('https://esm.sh/@solana/spl-token@0.3.9').then(splToken => {
@@ -407,6 +391,6 @@ body.slots-page .slot-machine-main .reels-container {
         });
     </script>
     <script src="casino-player.js"></script>
-    <script src="slots.js?v=11"></script>
+    <script src="slots.js?v=12"></script>
 </body>
 </html>

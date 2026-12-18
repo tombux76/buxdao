@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useSession } from "next-auth/react";
-import { ArrowLeft, Menu, Music2, Wallet } from "lucide-react";
+import { ArrowLeft, Menu, Music2, Wallet, X } from "lucide-react";
 import { useWallet } from "@solana/wallet-adapter-react";
 import { useWalletModal } from "@solana/wallet-adapter-react-ui";
 import { DiscordAuthButton } from "@/components/auth/DiscordAuthButton";
@@ -233,15 +233,32 @@ export function GameEmbed({ gameId }: GameEmbedProps) {
 
   return (
     <div className="fixed inset-0 z-[80] flex flex-col bg-bg-deep">
-      <header className="flex shrink-0 items-center gap-3 border-b border-border bg-bg-elevated px-4 py-3">
-        <Link
-          href="/games"
-          className="flex items-center gap-2 text-sm text-muted transition hover:text-foreground"
-        >
-          <ArrowLeft className="h-4 w-4" />
-          <span className="hidden sm:inline">Back to games</span>
-        </Link>
-        <div className="flex min-w-0 flex-1 items-center justify-center gap-2.5">
+      <header
+        className={
+          gameId === "slots"
+            ? "pointer-events-none absolute inset-x-0 top-0 z-[90] flex items-center justify-between px-3 py-3"
+            : "flex shrink-0 items-center gap-3 border-b border-border bg-bg-elevated px-4 py-3"
+        }
+      >
+        {gameId === "slots" ? (
+          <Link
+            href="/"
+            aria-label="Close and return to the site"
+            className="pointer-events-auto flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-black/70 text-white transition hover:bg-black"
+          >
+            <X className="h-5 w-5" />
+          </Link>
+        ) : (
+          <Link
+            href="/games"
+            className="flex items-center gap-2 text-sm text-muted transition hover:text-foreground"
+          >
+            <ArrowLeft className="h-4 w-4" />
+            <span className="hidden sm:inline">Back to games</span>
+          </Link>
+        )}
+        {gameId === "slots" ? <div className="flex-1" /> : null}
+        <div className={`flex min-w-0 flex-1 items-center justify-center gap-2.5 ${gameId === "slots" ? "hidden" : ""}`}>
           {thumbnail ? (
             <div
               className={`relative h-8 w-8 shrink-0 overflow-hidden sm:h-9 sm:w-9 ${
@@ -260,11 +277,15 @@ export function GameEmbed({ gameId }: GameEmbedProps) {
           ) : null}
           <span className="truncate text-sm font-semibold">{displayName}</span>
         </div>
-        <div className="flex items-center gap-1.5 sm:gap-2">
+        <div className={`flex items-center gap-1.5 sm:gap-2 ${gameId === "slots" ? "pointer-events-auto" : ""}`}>
           <button
             type="button"
             onClick={() => postToIframe({ type: "TOGGLE_MUSIC" })}
-            className="rounded-lg p-2 text-muted hover:bg-bg-surface hover:text-foreground"
+            className={`rounded-lg p-2 ${
+              gameId === "slots"
+                ? "bg-black/70 text-white hover:bg-black"
+                : "text-muted hover:bg-bg-surface hover:text-foreground"
+            }`}
             aria-label="Toggle music"
           >
             <Music2 className="h-4 w-4" />

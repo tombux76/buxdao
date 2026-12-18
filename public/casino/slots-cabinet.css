@@ -5,6 +5,10 @@ body.slots-page {
     color: #f6f1e4;
 }
 
+html.slots-embedded body.slots-page {
+    padding-top: 56px !important;
+}
+
 body.slots-page .slots-container {
     background: radial-gradient(ellipse at 50% 18%, #3a2468 0%, #120a1c 42%, #07060c 72%) !important;
     background-image: radial-gradient(ellipse at 50% 18%, #3a2468 0%, #120a1c 42%, #07060c 72%) !important;

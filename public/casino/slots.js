@@ -295,12 +295,11 @@ function initializeReels() {
             }
             
             const symbolHeight = fillReelStrip(strip, reelHeight);
-            strip.dataset.landedIndex = '18';
-            const offset = reelOffsetForPosition(18, symbolHeight, reelHeight);
+            const startIndex = Math.floor(Math.random() * REEL_STRIP_LENGTH);
+            strip.dataset.landedIndex = String(startIndex);
+            const offset = reelOffsetForPosition(startIndex, symbolHeight, reelHeight);
             strip.style.transform = `translateY(${offset}px)`;
             strip.style.transition = 'none';
-            
-            console.log(`Reel ${i} initialized: height=${reelHeight}, symbol=${symbolHeight}, offset=${offset}, center=18`);
         }
     }, 200);
 }
