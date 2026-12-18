@@ -181,20 +181,6 @@ body.slots-page .slot-machine-main .reels-container {
                     <button id="leaderboard-btn-desktop" class="cabinet-chip" type="button">Leaderboard</button>
                 </div>
 
-                <div class="cabinet-hud">
-                    <div class="readout">
-                        <span class="readout-label">Balance</span>
-                        <span id="xma-balance" class="readout-value">0.00</span>
-                    </div>
-                    <div class="readout">
-                        <span class="readout-label">Spins</span>
-                        <span id="spins-remaining" class="readout-value">0</span>
-                    </div>
-                    <div class="readout readout-win">
-                        <span class="readout-label">To collect</span>
-                        <span id="total-won" class="readout-value">0.00</span>
-                    </div>
-                </div>
                 <span id="mobile-xma-balance" hidden>0.00</span>
                 <span id="mobile-spins-remaining" hidden>0</span>
                 <span id="mobile-total-won" hidden>0.00</span>
@@ -218,9 +204,22 @@ body.slots-page .slot-machine-main .reels-container {
                             <p id="win-amount"></p>
                         </div>
                     </div>
-                    <div class="spin-dock">
-                        <button id="spin-button" class="btn btn-spin spin-orb" type="button" disabled>SPIN</button>
-                        <span class="spin-hint">Click again to autospin</span>
+                </div>
+
+                <div class="cabinet-deck">
+                    <div class="cabinet-deck-main">
+                <div class="cabinet-hud">
+                    <div class="readout">
+                        <span class="readout-label">Balance</span>
+                        <span id="xma-balance" class="readout-value">0.00</span>
+                    </div>
+                    <div class="readout">
+                        <span class="readout-label">Spins</span>
+                        <span id="spins-remaining" class="readout-value">0</span>
+                    </div>
+                    <div class="readout readout-win">
+                        <span class="readout-label">To collect</span>
+                        <span id="total-won" class="readout-value">0.00</span>
                     </div>
                 </div>
 
@@ -269,6 +268,12 @@ body.slots-page .slot-machine-main .reels-container {
                     <div class="rail-actions">
                         <button id="purchase-spins" class="rail-btn rail-buy" type="button" disabled>Buy</button>
                         <button id="withdraw-button" class="rail-btn rail-collect" type="button" disabled>Collect</button>
+                    </div>
+                </div>
+                    </div>
+                    <div class="spin-dock">
+                        <button id="spin-button" class="btn btn-spin spin-orb" type="button" disabled>SPIN</button>
+                        <span class="spin-hint">Click again to autospin</span>
                     </div>
                 </div>
             </div>
@@ -408,7 +413,7 @@ body.slots-page .slot-machine-main .reels-container {
             syncSlotSteppers();
         })();
     </script>
-    <link rel="stylesheet" href="slots-cabinet.css?v=10">
+    <link rel="stylesheet" href="slots-cabinet.css?v=11">
     <script src="https://unpkg.com/@solana/web3.js@latest/lib/index.iife.min.js"></script>
     <script type="module">
         import('https://esm.sh/@solana/spl-token@0.3.9').then(splToken => {
