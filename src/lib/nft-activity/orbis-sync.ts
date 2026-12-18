@@ -16,7 +16,7 @@ import {
 } from "@/lib/nft-activity/orbis-sync-state";
 
 const OVERLAP_MS = 5 * 60 * 1000;
-const PAGE_LIMIT = 50;
+const PAGE_LIMIT = 100;
 
 export type OrbisActivitySyncResult = {
   collectionsPolled: number;

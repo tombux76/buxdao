@@ -37,7 +37,7 @@ async function main(): Promise<void> {
   const lookbackHours = lookbackHoursRaw ? Number.parseFloat(lookbackHoursRaw) : NaN;
   const lookbackMs =
     Number.isFinite(lookbackHours) && lookbackHours > 0
-      ? Math.min(lookbackHours, 168) * 60 * 60 * 1000
+      ? Math.min(lookbackHours, 8760) * 60 * 60 * 1000
       : undefined;
 
   const result = await syncOrbisActivity({ lookbackMs });
