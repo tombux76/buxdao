@@ -212,7 +212,11 @@ body.slots-page .slot-machine-main .reels-container {
                         </div>
                         <button type="button" class="stepper-btn" data-dir="1" aria-label="Raise bet">+</button>
                         <select id="cost-per-spin" class="control-select stepper-native" title="Cost per spin">
-                            <option value="100">100</option>
+                            <option value="5">5</option>
+                            <option value="10">10</option>
+                            <option value="25">25</option>
+                            <option value="50">50</option>
+                            <option value="100" selected>100</option>
                             <option value="200">200</option>
                             <option value="300">300</option>
                             <option value="400">400</option>
@@ -392,7 +396,7 @@ body.slots-page .slot-machine-main .reels-container {
             syncSlotSteppers();
         })();
     </script>
-    <link rel="stylesheet" href="slots-cabinet.css?v=7">
+    <link rel="stylesheet" href="slots-cabinet.css?v=8">
     <script src="https://unpkg.com/@solana/web3.js@latest/lib/index.iife.min.js"></script>
     <script type="module">
         import('https://esm.sh/@solana/spl-token@0.3.9').then(splToken => {
@@ -403,6 +407,6 @@ body.slots-page .slot-machine-main .reels-container {
         });
     </script>
     <script src="casino-player.js"></script>
-    <script src="slots.js?v=10"></script>
+    <script src="slots.js?v=11"></script>
 </body>
 </html>

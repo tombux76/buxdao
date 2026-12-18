@@ -37,6 +37,7 @@ function getPayoutAmount(symbolIndex, costPerSpin) {
 }
 
 const SPIN_COST = 100; // Default cost per spin
+const COST_OPTIONS = [5, 10, 25, 50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 1000];
 const MAX_COST_PER_SPIN = 1500; // Cap cost per spin to protect bank
 const MAX_SPINS_PER_PURCHASE = 500; // Max spins per purchase
 const SLOT_MACHINE_PROGRAM_ID = 'Fg6PaFpoGXkYsidMpWTK6W2BeZ7FEfcYkg476zPFsLnS'; // Update with actual program ID
@@ -224,6 +225,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (spinsEl) spinsEl.value = '10';
         updateDisplay();
         updateButtonStates();
+        setTimeout(layoutSlotReels, 400);
     };
     
     // Check if SPL token is already loaded
@@ -244,8 +246,14 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     
     // Check orientation on resize
-    window.addEventListener('resize', checkOrientation);
-    window.addEventListener('orientationchange', checkOrientation);
+    window.addEventListener('resize', function () {
+        checkOrientation();
+        layoutSlotReels();
+    });
+    window.addEventListener('orientationchange', function () {
+        checkOrientation();
+        setTimeout(layoutSlotReels, 120);
+    });
 });
 
 // Orientation prompt disabled – wallet browsers don't support rotate; game works in portrait
@@ -287,6 +295,7 @@ function initializeReels() {
             }
             
             const symbolHeight = fillReelStrip(strip, reelHeight);
+            strip.dataset.landedIndex = '18';
             const offset = reelOffsetForPosition(18, symbolHeight, reelHeight);
             strip.style.transform = `translateY(${offset}px)`;
             strip.style.transition = 'none';
@@ -453,7 +462,7 @@ async function updateBalance() {
     try {
         const balance = await fetchServerBuxBalance();
         if (fetchId !== balanceFetchId) return;
-        if (balance !== null) {
+        if (balance !== null && balance > 0) {
             xmaBalance = balance;
             updateDisplay();
             return;
@@ -922,6 +931,20 @@ function fillReelStrip(strip, reelHeight) {
     return symbolHeight;
 }
 
+function layoutSlotReels() {
+    for (let i = 1; i <= 3; i++) {
+        const reel = document.getElementById(`reel-${i}`);
+        const strip = reel && reel.querySelector('.reel-strip');
+        if (!reel || !strip || !strip.querySelector('.reel-symbol')) continue;
+        const reelHeight = Math.round(reel.getBoundingClientRect().height) || reel.offsetHeight;
+        if (!reelHeight) continue;
+        const symbolHeight = syncReelStripMetrics(reel, strip);
+        const landed = Number(strip.dataset.landedIndex || 18);
+        strip.style.transition = 'none';
+        strip.style.transform = `translateY(${reelOffsetForPosition(landed, symbolHeight, reelHeight)}px)`;
+    }
+}
+
 function syncReelStripMetrics(reel, strip) {
     const reelHeight = Math.round(reel.getBoundingClientRect().height) || reel.offsetHeight;
     if (!reelHeight) return 0;
@@ -1078,6 +1101,7 @@ function stopReel(reelNum, targetPosition) {
         syncReelStripMetrics(reel, strip) ||
         parseFloat(strip.dataset.unitHeight || '0') ||
         symbolHeightForReel(reelHeight);
+    strip.dataset.landedIndex = String(targetPosition);
     const offset = reelOffsetForPosition(targetPosition, symbolHeight, reelHeight);
 
     requestAnimationFrame(() => {
@@ -1811,9 +1835,8 @@ async function loadPlayerData() {
         if (data.costPerSpin != null && spinsRemaining > 0) {
             const costPerSpinSelect = document.getElementById('cost-per-spin');
             if (costPerSpinSelect) {
-                const costOptions = [100, 200, 300, 400, 500, 600, 700, 800, 900, 1000];
-                const restored = Math.min(1000, Math.max(100, Number(data.costPerSpin)));
-                const nearest = costOptions.reduce((a, b) => Math.abs(b - restored) < Math.abs(a - restored) ? b : a);
+                const restored = Math.min(1000, Math.max(COST_OPTIONS[0], Number(data.costPerSpin)));
+                const nearest = COST_OPTIONS.reduce((a, b) => Math.abs(b - restored) < Math.abs(a - restored) ? b : a);
                 costPerSpinSelect.value = String(nearest);
                 if (typeof window.syncSlotSteppers === 'function') window.syncSlotSteppers();
                 console.log('Restored cost per spin:', costPerSpinSelect.value);

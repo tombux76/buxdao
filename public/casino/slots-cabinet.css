@@ -8,28 +8,34 @@ body.slots-page {
 body.slots-page .slots-container {
     background: radial-gradient(ellipse at 50% 18%, #3a2468 0%, #120a1c 42%, #07060c 72%) !important;
     background-image: radial-gradient(ellipse at 50% 18%, #3a2468 0%, #120a1c 42%, #07060c 72%) !important;
-    align-items: center !important;
-    justify-content: center !important;
-    padding: 18px 16px 24px !important;
-    overflow: auto !important;
+    align-items: stretch !important;
+    justify-content: stretch !important;
+    padding: 10px 12px 12px !important;
+    overflow: hidden !important;
+    height: 100% !important;
 }
 
 html body.slots-page .slot-machine-wrapper {
     display: flex !important;
-    width: min(920px, 100%) !important;
-    max-width: 920px !important;
+    width: 100% !important;
+    max-width: none !important;
     min-width: 0 !important;
-    height: auto !important;
+    height: 100% !important;
     min-height: 0 !important;
     max-height: none !important;
-    margin: 0 auto !important;
+    margin: 0 !important;
+    flex: 1 1 auto !important;
     grid-template-rows: none !important;
-    overflow: visible !important;
+    overflow: hidden !important;
 }
 
 .cabinet {
+    display: flex;
+    flex-direction: column;
     width: 100%;
-    padding: 18px 18px 16px;
+    height: 100%;
+    min-height: 0;
+    padding: 14px 16px 12px;
     border-radius: 28px;
     background:
         linear-gradient(180deg, rgba(255, 255, 255, 0.05), transparent 18%),
@@ -188,9 +194,9 @@ html body.slots-page .slot-machine-wrapper {
 html body.slots-page .cabinet .slot-machine-main.cabinet-stage {
     display: flex !important;
     flex-direction: row !important;
-    align-items: center !important;
+    align-items: stretch !important;
     gap: 16px !important;
-    flex: 0 0 auto !important;
+    flex: 1 1 auto !important;
     height: auto !important;
     min-height: 0 !important;
     max-height: none !important;
@@ -204,10 +210,10 @@ html body.slots-page .cabinet .slot-machine-main.cabinet-stage {
 
 .reels-bezel {
     position: relative;
-    flex: 1;
+    flex: 1 1 auto;
     min-width: 0;
-    height: min(46vh, 300px);
-    min-height: 210px;
+    min-height: 0;
+    height: auto;
     padding: 14px;
     border-radius: 22px;
     background: linear-gradient(180deg, #1a140c, #050403);
@@ -328,6 +334,8 @@ body.slots-page .reel.is-win {
     display: flex;
     flex-direction: column;
     align-items: center;
+    align-self: center;
+    justify-content: center;
     gap: 8px;
     flex: 0 0 auto;
 }
@@ -380,7 +388,8 @@ body.slots-page .reel.is-win {
     flex-wrap: wrap;
     gap: 10px;
     align-items: center;
-    margin-top: 14px;
+    flex: 0 0 auto;
+    margin-top: 12px;
 }
 
 .stepper {
@@ -505,14 +514,15 @@ body.slots-page .reel.is-win {
         grid-column: 1 / -1;
     }
 
-    .cabinet-stage {
+    html body.slots-page .cabinet .slot-machine-main.cabinet-stage {
         flex-direction: column !important;
     }
 
     .reels-bezel {
         width: 100%;
-        height: min(38vh, 240px);
-        min-height: 180px;
+        height: auto;
+        min-height: 0;
+        flex: 1 1 auto;
     }
 
     .spin-orb {
