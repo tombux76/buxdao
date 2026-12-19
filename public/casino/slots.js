@@ -154,6 +154,7 @@ let isSpinning = false;
 let isCollecting = false;
 let isAutoSpinning = false;
 let spinTimers = [];
+let spinGeneration = 0;
 let backgroundMusic = null;
 let isMusicPlaying = true; // Default to on
 
@@ -887,25 +888,23 @@ function getWeightedRandomPosition() {
 
 // Toggle Auto Spin
 function toggleAutoSpin() {
-    // If autospin is currently on, turn it off (can do this even while spinning)
+    // STOP only cancels autospin. The current spin must still land.
     if (isAutoSpinning) {
         isAutoSpinning = false;
-        clearSpinTimers();
         updateSpinButtonText();
         return;
     }
-    
-    // Can't start autospin if no spins remaining
-    if (spinsRemaining <= 0) return;
-    
-    // Start autospin
-    isAutoSpinning = true;
-    updateSpinButtonText();
-    
-    // Begin spinning (only if not already spinning)
-    if (!isSpinning) {
-        performSpin();
+
+    if (spinsRemaining <= 0 && !isSpinning) return;
+
+    // A second click while a spin is in progress starts autospin after it lands.
+    if (isSpinning) {
+        isAutoSpinning = true;
+        updateSpinButtonText();
+        return;
     }
+
+    performSpin();
 }
 
 function clearSpinTimers() {
@@ -1015,6 +1014,35 @@ function findReelPositionForSymbol(symbolIndex) {
     return matches[Math.floor(Math.random() * matches.length)];
 }
 
+function startReelSpin() {
+    for (let i = 1; i <= 3; i++) {
+        const reel = document.getElementById(`reel-${i}`);
+        const strip = reel && reel.querySelector('.reel-strip');
+        if (!reel || !strip) continue;
+        reel.classList.remove('stopping', 'spinning');
+        const currentY = freezeStripTransform(strip);
+        strip.style.setProperty('--spin-start', `${currentY}px`);
+        reel.classList.add('spinning');
+    }
+}
+
+function currentLandedPositions() {
+    return [1, 2, 3].map((reelNum) => {
+        const strip = document.getElementById(`reel-${reelNum}`)?.querySelector('.reel-strip');
+        const landed = Number(strip?.dataset.landedIndex);
+        return Number.isFinite(landed) ? landed : 0;
+    });
+}
+
+function finishSpinUi() {
+    isSpinning = false;
+    if (spinsRemaining <= 0) isAutoSpinning = false;
+    loadGameStats();
+    updateDisplay();
+    updateButtonStates();
+    updateSpinButtonText();
+}
+
 // Perform a single spin (server-authoritative outcome)
 async function performSpin() {
     if (isSpinning || spinsRemaining <= 0) {
@@ -1025,10 +1053,6 @@ async function performSpin() {
         return;
     }
 
-    if (!isAutoSpinning) {
-        return;
-    }
-
     if (!wallet) {
         isAutoSpinning = false;
         updateSpinButtonText();
@@ -1036,14 +1060,18 @@ async function performSpin() {
     }
 
     isSpinning = true;
+    const generation = ++spinGeneration;
     updateButtonStates();
     updateSpinButtonText();
+    clearSpinTimers();
+    startReelSpin();
 
     let serverData;
     try {
         const saveResponse = await fetch('/api/save-game', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
+            signal: AbortSignal.timeout(20000),
             body: JSON.stringify({
                 walletAddress: wallet,
                 gameType: 'slots',
@@ -1059,6 +1087,7 @@ async function performSpin() {
     } catch (spinError) {
         console.error('Spin error:', spinError);
         clearSpinTimers();
+        currentLandedPositions().forEach((position, index) => stopReel(index + 1, position));
         isSpinning = false;
         isAutoSpinning = false;
         updateButtonStates();
@@ -1075,52 +1104,44 @@ async function performSpin() {
     }
 
     const results = Array.isArray(serverData.resultSymbols) ? serverData.resultSymbols : [0, 0, 0];
-    const resultPositions = results.map((sym) => findReelPositionForSymbol(sym));
+    const resultPositions = [0, 1, 2].map((index) => findReelPositionForSymbol(results[index] ?? 0));
     const costPerSpin = Math.min(parseFloat(document.getElementById('cost-per-spin').value) || SPIN_COST, MAX_COST_PER_SPIN);
-
-    clearSpinTimers();
-
-    for (let i = 1; i <= 3; i++) {
-        const reel = document.getElementById(`reel-${i}`);
-        const strip = reel && reel.querySelector('.reel-strip');
-        if (!reel || !strip) continue;
-        reel.classList.remove('stopping', 'spinning');
-        const currentY = freezeStripTransform(strip);
-        strip.style.setProperty('--spin-start', `${currentY}px`);
-        reel.classList.add('spinning');
-    }
 
     spinTimers.push(setTimeout(() => stopReel(1, resultPositions[0]), 1000));
     spinTimers.push(setTimeout(() => stopReel(2, resultPositions[1]), 1500));
     spinTimers.push(setTimeout(() => stopReel(3, resultPositions[2]), 2000));
 
-    spinTimers.push(setTimeout(async () => {
-        calculateWin(results, costPerSpin);
-        isSpinning = false;
-        loadGameStats();
-        updateDisplay();
-        updateButtonStates();
-        updateSpinButtonText();
+    spinTimers.push(setTimeout(() => {
+        if (generation !== spinGeneration) return;
+        try {
+            calculateWin(results, costPerSpin);
+        } catch (winError) {
+            console.error('Win display error:', winError);
+        }
+        finishSpinUi();
 
         if (isAutoSpinning && spinsRemaining > 0) {
-            setTimeout(() => { performSpin(); }, 500);
-        } else if (isAutoSpinning && spinsRemaining <= 0) {
-            isAutoSpinning = false;
-            updateSpinButtonText();
+            spinTimers.push(setTimeout(() => { performSpin(); }, 500));
         }
     }, 2500));
+
+    // If a stop timer is lost, still land the reels and unlock the controls.
+    spinTimers.push(setTimeout(() => {
+        if (generation !== spinGeneration) return;
+        const stillSpinning = [1, 2, 3].some((reelNum) => document.getElementById(`reel-${reelNum}`)?.classList.contains('spinning'));
+        if (stillSpinning) {
+            resultPositions.forEach((position, index) => stopReel(index + 1, position));
+        }
+        if (isSpinning) finishSpinUi();
+    }, 4000));
 }
 
 // Update spin button text based on state
 function updateSpinButtonText() {
     const spinBtn = document.getElementById('spin-button');
     if (!spinBtn) return;
-    
-    if (isSpinning || isAutoSpinning) {
-        spinBtn.textContent = 'STOP';
-    } else {
-        spinBtn.textContent = 'SPIN';
-    }
+
+    spinBtn.textContent = isAutoSpinning ? 'STOP' : 'SPIN';
 }
 
 // Stop Reel - position a specific symbol index from the reel strip in the center
@@ -1128,24 +1149,31 @@ function stopReel(reelNum, targetPosition) {
     const reel = document.getElementById(`reel-${reelNum}`);
     if (!reel) return;
     const strip = reel.querySelector('.reel-strip');
-    if (!strip) return;
 
     reel.classList.remove('spinning');
     reel.classList.add('stopping');
-    freezeStripTransform(strip);
+    if (!strip) return;
 
-    const reelHeight = Math.round(reel.getBoundingClientRect().height) || reel.offsetHeight;
-    const symbolHeight =
-        syncReelStripMetrics(reel, strip) ||
-        parseFloat(strip.dataset.unitHeight || '0') ||
-        symbolHeightForReel(reelHeight);
-    strip.dataset.landedIndex = String(targetPosition);
-    const offset = reelOffsetForPosition(targetPosition, symbolHeight, reelHeight);
+    try {
+        freezeStripTransform(strip);
 
-    requestAnimationFrame(() => {
-        strip.style.transition = 'transform 0.5s ease-out';
-        strip.style.transform = `translateY(${offset}px)`;
-    });
+        const reelHeight = Math.round(reel.getBoundingClientRect().height) || reel.offsetHeight;
+        const symbolHeight =
+            syncReelStripMetrics(reel, strip) ||
+            parseFloat(strip.dataset.unitHeight || '0') ||
+            symbolHeightForReel(reelHeight);
+        const landed = Number.isFinite(Number(targetPosition)) ? Number(targetPosition) : 0;
+        strip.dataset.landedIndex = String(landed);
+        const offset = reelOffsetForPosition(landed, symbolHeight, reelHeight);
+
+        requestAnimationFrame(() => {
+            strip.style.transition = 'transform 0.5s ease-out';
+            strip.style.transform = `translateY(${offset}px)`;
+        });
+    } catch (stopError) {
+        console.error('stopReel failed:', stopError);
+        reel.classList.remove('spinning');
+    }
 }
 
 // Calculate Win
@@ -1787,7 +1815,7 @@ function updateButtonStates() {
     if (!purchaseBtn || !spinBtn || !withdrawBtn) return;
 
     const buyEnabled = !!wallet && !isCollecting && spinsRemaining === 0 && totalWon === 0;
-    const spinEnabled = !!wallet && !isCollecting && spinsRemaining > 0;
+    const spinEnabled = !!wallet && !isCollecting && (spinsRemaining > 0 || isSpinning || isAutoSpinning);
     const collectEnabled = !!wallet && !isCollecting && spinsRemaining === 0 && totalWon > 0;
 
     purchaseBtn.disabled = !buyEnabled;
