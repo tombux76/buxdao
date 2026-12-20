@@ -1,3 +1,4 @@
+import sharp from "sharp";
 import { auth } from "@/auth";
 import { getPool } from "@/lib/db";
 import type { APIEmbed } from "@/lib/discord/embed-types";
@@ -66,16 +67,54 @@ export async function loadSlotsPlayerIdentity(walletAddress: string): Promise<Sl
   return { discordId: null, displayName: shortWallet(walletAddress) };
 }
 
-async function fetchSymbolImage(symbolIndex: number): Promise<DiscordFile> {
+async function fetchSymbolImage(symbolIndex: number): Promise<Buffer> {
   const fileNumber = symbolIndex + 1;
   const url = absoluteSiteUrl(`/images/bux-slots/${fileNumber}.png`);
   const response = await fetch(url, { cache: "no-store" });
   if (!response.ok) {
     throw new Error(`Could not load slots symbol ${fileNumber}`);
   }
-  const bytes = Buffer.from(await response.arrayBuffer());
+  return Buffer.from(await response.arrayBuffer());
+}
+
+async function buildWinLineImage(symbols: Buffer[]): Promise<DiscordFile> {
+  const tile = 220;
+  const gap = 12;
+  const pad = 16;
+  const width = pad * 2 + tile * 3 + gap * 2;
+  const height = pad * 2 + tile;
+  const tiles = await Promise.all(
+    symbols.map((symbol) =>
+      sharp(symbol)
+        .resize(tile, tile, {
+          fit: "contain",
+          background: { r: 0, g: 0, b: 0, alpha: 0 },
+        })
+        .png()
+        .toBuffer(),
+    ),
+  );
+
+  const bytes = await sharp({
+    create: {
+      width,
+      height,
+      channels: 4,
+      background: { r: 246, g: 237, b: 216, alpha: 1 },
+    },
+  })
+    .composite(
+      tiles.map((input, index) => ({
+        input,
+        left: pad + index * (tile + gap),
+        top: pad,
+      })),
+    )
+    .png()
+    .toBuffer();
+
   return {
-    name: `symbol-${fileNumber}.png`,
+    name: "slots-winline.png",
     bytes,
     type: "image/png",
   };
@@ -181,16 +220,15 @@ export async function announceSlotsWin(params: {
   });
   while (symbols.length < 3) symbols.push(0);
 
-  const files = await Promise.all(symbols.map((symbol) => fetchSymbolImage(symbol)));
+  const symbolImages = await Promise.all(symbols.map((symbol) => fetchSymbolImage(symbol)));
+  const winLine = await buildWinLineImage(symbolImages);
   const embed: APIEmbed = {
     title: "Slots win",
     description: `**${identity.displayName}** won **${formatBux(params.wonAmount)} BUX**.`,
     color: 0xf5c542,
     thumbnail: { url: casinoThumbnailUrl() },
-    fields: [
-      { name: "Won", value: `${formatBux(params.wonAmount)} BUX`, inline: true },
-      { name: "Symbols", value: "The three winning symbols are attached below.", inline: true },
-    ],
+    image: { url: "attachment://slots-winline.png" },
+    fields: [{ name: "Won", value: `${formatBux(params.wonAmount)} BUX`, inline: true }],
     footer: { text: "BUX Casino · Slots" },
     url: slotsPlayUrl(),
   };
@@ -199,7 +237,7 @@ export async function announceSlotsWin(params: {
     content: `${mentionContent(identity)} won on slots.`,
     embed,
     mentionUserId: identity.discordId,
-    files,
+    files: [winLine],
   });
 }
 
