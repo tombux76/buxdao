@@ -240,9 +240,16 @@
     var COL2 = [2, 5, 8, 11, 14, 17, 20, 23, 26, 29, 32, 35];
     var COL3 = [3, 6, 9, 12, 15, 18, 21, 24, 27, 30, 33, 36];
 
+    function isStraightBetKey(key) {
+        if (key === '0' || key === '00') return true;
+        if (!/^[1-9]\d?$/.test(String(key))) return false;
+        var n = Number(key);
+        return n >= 1 && n <= 36;
+    }
+
     function getPayoutMultiplier(key, result) {
         var num = result === '00' ? '00' : (result === 0 ? 0 : Number(result));
-        if (key === '0' || key === '00' || (key >= '1' && key <= '36')) {
+        if (isStraightBetKey(key)) {
             if (String(key) === String(result)) return 35;
             return 0;
         }

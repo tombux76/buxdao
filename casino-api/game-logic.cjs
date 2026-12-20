@@ -76,9 +76,16 @@ function calculateCoinflipWin(choice, result, costPerFlip) {
   return side === flipResult ? cost * COINFLIP_WIN_MULTIPLIER : 0;
 }
 
+function isRouletteStraightKey(key) {
+  if (key === "0" || key === "00") return true;
+  if (!/^[1-9]\d?$/.test(String(key))) return false;
+  const n = Number(key);
+  return n >= 1 && n <= 36;
+}
+
 function roulettePayoutMultiplier(key, result) {
   const num = result === "00" ? "00" : result === 0 ? 0 : Number(result);
-  if (key === "0" || key === "00" || (key >= "1" && key <= "36")) {
+  if (isRouletteStraightKey(key)) {
     return String(key) === String(result) ? 35 : 0;
   }
   if (num !== 0 && num !== "00") {
