@@ -25,11 +25,58 @@ body.roulette-page .roulette-two-col {
 }
 
 body.roulette-page .roulette-left-col {
-    overflow: hidden;
+    overflow: visible;
 }
 
 body.roulette-page .roulette-reel-last10-wrap {
     margin-top: 8px;
+}
+
+/* Reel cells must stay 66px so the slider shows one centered number. */
+body.roulette-page .roulette-reel-wrap {
+    width: 120px;
+    height: 200px;
+    flex-shrink: 0;
+}
+
+body.roulette-page .roulette-reel {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+body.roulette-page .roulette-reel-visible {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+body.roulette-page .roulette-reel-cell {
+    height: 66px;
+    min-height: 66px;
+    overflow: hidden;
+    position: relative;
+}
+
+body.roulette-page .roulette-reel-cell-center {
+    border-top: 3px solid #f59e0b;
+    border-bottom: 3px solid #f59e0b;
+    box-sizing: border-box;
+}
+
+body.roulette-page .roulette-cell-slider {
+    transition: transform 0.12s ease-out;
+}
+
+body.roulette-page .roulette-cell-num {
+    height: 66px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "Inter", system-ui, sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: #fff;
 }
 
 body.roulette-page .roulette-win-display {
@@ -51,13 +98,57 @@ body.roulette-page .roulette-btn-round {
     color: #ffe7a3;
 }
 
+body.roulette-page .roulette-num,
+body.roulette-page .roulette-zero-cell,
+body.roulette-page .roulette-outside-bet {
+    font-family: "Inter", system-ui, sans-serif;
+    font-weight: 600;
+}
+
+body.roulette-page .roulette-center-bottom {
+    min-height: 28px;
+}
+
+body.roulette-page .roulette-center-bottom .roulette-outside-bet {
+    font-size: 13px;
+    white-space: nowrap;
+    padding: 0 4px;
+}
+
 @media (min-width: 768px) {
+    body.roulette-page .roulette-left-col {
+        flex: 0.9 1 0;
+        max-width: 44%;
+    }
+
+    body.roulette-page .roulette-right-col {
+        flex: 1.1 1 0;
+        max-width: none;
+    }
+
+    body.roulette-page .roulette-table {
+        width: min(100%, 480px);
+        max-width: 100%;
+        height: 100%;
+        aspect-ratio: auto;
+    }
+
+    body.roulette-page .roulette-table-grid {
+        grid-template-columns: repeat(3, minmax(56px, 1fr));
+    }
+
+    body.roulette-page .roulette-num,
+    body.roulette-page .roulette-zero-cell {
+        font-size: 18px;
+    }
+
     body.roulette-page .roulette-left-col .roulette-reel-wrap {
-        transform: scale(1.25);
+        transform: scale(1.7);
+        transform-origin: center center;
     }
 
     body.roulette-page .roulette-reel-and-last10 {
-        gap: 28px;
+        gap: 56px;
     }
 
     body.roulette-page .roulette-btn-round {
@@ -103,5 +194,9 @@ body.roulette-page .roulette-btn-round {
 
     body.roulette-page .stepper-value {
         font-size: 13px;
+    }
+
+    body.roulette-page .roulette-center-bottom .roulette-outside-bet {
+        font-size: 10px;
     }
 }
