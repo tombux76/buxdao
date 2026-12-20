@@ -325,12 +325,12 @@ body.slots-page .reel::after {
     bottom: 0 !important;
     background: linear-gradient(
         to bottom,
-        rgba(120, 84, 24, 0.16) 0%,
-        rgba(120, 84, 24, 0.06) 18%,
+        rgba(0, 0, 0, 0.62) 0%,
+        rgba(0, 0, 0, 0.28) 18%,
         transparent 34%,
         transparent 66%,
-        rgba(120, 84, 24, 0.06) 82%,
-        rgba(120, 84, 24, 0.16) 100%
+        rgba(0, 0, 0, 0.28) 82%,
+        rgba(0, 0, 0, 0.62) 100%
     ) !important;
 }
 
