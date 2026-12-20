@@ -664,11 +664,18 @@ async function withdrawWinnings() {
     }
     const collectData = await response.json();
     if (collectData.reconciled) {
-      totalWon = 0;
       await loadPlayerData();
       await updateBalance();
       updateDisplay();
       updateButtonStates();
+      if (totalWon > 0) {
+        showMessage({
+          title: 'Collect ready',
+          message: 'Your earlier collect is finished. Click Collect again to withdraw the remaining winnings.',
+          txSignature: collectData.signature,
+        });
+        return;
+      }
       showMessage({
         title: 'Collect complete',
         message: collectData.message || 'Your previous collect has been finalized.',

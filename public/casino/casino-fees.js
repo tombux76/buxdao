@@ -177,19 +177,21 @@
   }
 
   async function registerCollectSignature(params) {
-    fetch("/api/register-collect-signature", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        userWallet: params.wallet,
-        signature: params.signature,
-        amount: params.amount,
-        gameType: params.gameType,
-        token: params.token || "bux",
-      }),
-    }).catch(function (err) {
+    try {
+      await fetch("/api/register-collect-signature", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          userWallet: params.wallet,
+          signature: params.signature,
+          amount: params.amount,
+          gameType: params.gameType,
+          token: params.token || "bux",
+        }),
+      });
+    } catch (err) {
       console.warn("registerCollectSignature failed:", err);
-    });
+    }
   }
 
   async function confirmCollectWithServer(params) {
@@ -201,7 +203,7 @@
     const maxAttempts = params.maxAttempts || 8;
     let lastError = null;
 
-    registerCollectSignature({
+    await registerCollectSignature({
       wallet: wallet,
       signature: signature,
       amount: amount,

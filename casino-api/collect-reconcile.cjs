@@ -80,7 +80,10 @@ async function tryFinalizeCollectSignature(sql, { userWallet, gameType, token, s
     SELECT signature FROM casino_used_collect_signatures WHERE signature = ${signature}
   `;
   if (used[0]) {
-    return { finalized: true, alreadyRecorded: true };
+    // A late register-collect-signature can reinsert a row after confirm already
+    // marked the payout used. Clear that leftover so the next collect can proceed.
+    await sql`DELETE FROM casino_submitted_collects WHERE signature = ${signature}`;
+    return { finalized: false, alreadyRecorded: true };
   }
 
   const status = await getSignatureStatusWithFallback(signature, { retries: 3, initialWaitMs: 500 });
@@ -97,6 +100,13 @@ async function tryFinalizeCollectSignature(sql, { userWallet, gameType, token, s
 async function registerSubmittedCollect(sql, params, options) {
   const opts = options || {};
   await ensureCollectTables(sql);
+  const used = await sql`
+    SELECT signature FROM casino_used_collect_signatures WHERE signature = ${params.signature}
+  `;
+  if (used[0]) {
+    await sql`DELETE FROM casino_submitted_collects WHERE signature = ${params.signature}`;
+    return { finalized: true, alreadyRecorded: true };
+  }
   await sql`
     INSERT INTO casino_submitted_collects (signature, wallet_address, game_type, token_used, amount)
     VALUES (${params.signature}, ${params.userWallet}, ${params.gameType}, ${params.token}, ${params.amount})

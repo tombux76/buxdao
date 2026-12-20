@@ -956,21 +956,23 @@
             })
             .then(function (collectData) {
                 if (collectData.reconciled) {
-                    chipBalance = 0;
-                    unclaimedRewards = 0;
-                    updateChipUI();
-                    updatePopups();
-                    updateStakedUI();
-                    renderChipStacks();
                     updateBalance();
-                    loadPlayerData();
-                    updateRouletteButtonStates();
-                    showMessage({
-                        title: 'Collect complete',
-                        message: collectData.message || 'Your previous collect has been finalized.',
-                        txSignature: collectData.signature,
+                    return Promise.resolve(loadPlayerData()).then(function () {
+                        updateChipUI();
+                        updatePopups();
+                        updateStakedUI();
+                        renderChipStacks();
+                        updateRouletteButtonStates();
+                        var remaining = (Number(unclaimedRewards) || 0) + ((Number(chipBalance) || 0) * (Number(costPerChip) || 0));
+                        showMessage({
+                            title: remaining > 0 ? 'Collect ready' : 'Collect complete',
+                            message: remaining > 0
+                                ? 'Your earlier collect is finished. Click Collect again to withdraw the remaining winnings.'
+                                : (collectData.message || 'Your previous collect has been finalized.'),
+                            txSignature: collectData.signature,
+                        });
+                        return Promise.reject(new Error('ALREADY_RECONCILED'));
                     });
-                    return Promise.reject(new Error('ALREADY_RECONCILED'));
                 }
                 if (window.CasinoFees && window.CasinoFees.showCasinoProcessing) {
                     window.CasinoFees.showCasinoProcessing(
