@@ -8,6 +8,12 @@ import {
   coinflipWinFromResponse,
 } from "@/lib/casino/coinflip-discord";
 import {
+  announceRoulettePurchase,
+  announceRouletteWin,
+  roulettePurchaseFromBody,
+  rouletteWinFromResponse,
+} from "@/lib/casino/roulette-discord";
+import {
   announceSlotsPurchase,
   announceSlotsWin,
   loadSlotsPlayerIdentity,
@@ -41,13 +47,17 @@ export async function POST(request: NextRequest) {
   const slotsWin = slotsWinFromResponse(body, payload);
   const coinflipPurchase = coinflipPurchaseFromBody(body);
   const coinflipWin = coinflipWinFromResponse(body, payload);
+  const roulettePurchase = roulettePurchaseFromBody(body);
+  const rouletteWin = rouletteWinFromResponse(body, payload);
 
-  if (slotsPurchase || slotsWin || coinflipPurchase || coinflipWin) {
+  if (slotsPurchase || slotsWin || coinflipPurchase || coinflipWin || roulettePurchase || rouletteWin) {
     const walletAddress =
       slotsPurchase?.walletAddress ||
       slotsWin?.walletAddress ||
       coinflipPurchase?.walletAddress ||
       coinflipWin?.walletAddress ||
+      roulettePurchase?.walletAddress ||
+      rouletteWin?.walletAddress ||
       "";
     const identity = walletAddress ? await loadSlotsPlayerIdentity(walletAddress) : undefined;
     after(async () => {
@@ -56,6 +66,8 @@ export async function POST(request: NextRequest) {
         if (slotsWin) await announceSlotsWin({ ...slotsWin, identity });
         if (coinflipPurchase) await announceCoinflipPurchase({ ...coinflipPurchase, identity });
         if (coinflipWin) await announceCoinflipWin({ ...coinflipWin, identity });
+        if (roulettePurchase) await announceRoulettePurchase({ ...roulettePurchase, identity });
+        if (rouletteWin) await announceRouletteWin({ ...rouletteWin, identity });
       } catch (error) {
         console.error("Casino Discord notification failed:", error);
       }

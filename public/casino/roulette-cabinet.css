@@ -1,0 +1,107 @@
+/* Roulette cabinet. Loaded after the slots cabinet so the shared chrome stays. */
+
+body.roulette-page.slots-page {
+    font-family: "Changa One", system-ui, sans-serif;
+}
+
+body.roulette-page .roulette-container {
+    max-width: none !important;
+}
+
+body.roulette-page .roulette-bezel {
+    position: relative;
+    display: flex;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
+    padding: 10px;
+}
+
+body.roulette-page .roulette-two-col {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+}
+
+body.roulette-page .roulette-left-col {
+    overflow: hidden;
+}
+
+body.roulette-page .roulette-reel-last10-wrap {
+    margin-top: 8px;
+}
+
+body.roulette-page .roulette-win-display {
+    z-index: 30;
+    padding: 8px 18px;
+    border-radius: 999px;
+    background: rgba(8, 6, 4, 0.78);
+    border: 1px solid rgba(255, 231, 163, 0.7);
+}
+
+body.roulette-page .roulette-win-display-text {
+    font-family: "Orbitron", sans-serif;
+    color: #ffe7a3;
+}
+
+body.roulette-page .roulette-btn-round {
+    border-color: rgba(232, 196, 110, 0.45);
+    background: #1a140c;
+    color: #ffe7a3;
+}
+
+@media (min-width: 768px) {
+    body.roulette-page .roulette-left-col .roulette-reel-wrap {
+        transform: scale(1.25);
+    }
+
+    body.roulette-page .roulette-reel-and-last10 {
+        gap: 28px;
+    }
+
+    body.roulette-page .roulette-btn-round {
+        width: 56px;
+        height: 56px;
+    }
+}
+
+@media (max-width: 720px) {
+    body.roulette-page .cabinet-deck {
+        flex-direction: column;
+    }
+
+    body.roulette-page .spin-dock {
+        flex: 0 0 72px;
+        width: 100%;
+    }
+
+    body.roulette-page .readout-value {
+        font-size: 12px;
+    }
+
+    body.roulette-page .cabinet-rail {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    body.roulette-page .rail-actions {
+        grid-column: 1 / -1;
+        flex-direction: row;
+        width: 100%;
+    }
+
+    body.roulette-page .stepper {
+        gap: 4px;
+        padding: 4px;
+    }
+
+    body.roulette-page .stepper-btn {
+        width: 32px;
+        height: 32px;
+        font-size: 18px;
+    }
+
+    body.roulette-page .stepper-value {
+        font-size: 13px;
+    }
+}

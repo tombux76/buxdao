@@ -61,7 +61,7 @@ export function GameEmbed({ gameId }: GameEmbedProps) {
   const mobileMenuRef = useRef<HTMLDivElement>(null);
 
   const walletAddress = publicKey?.toBase58() ?? iframeWallet;
-  const cabinetGame = gameId === "slots" || gameId === "coinflip";
+  const cabinetGame = gameId === "slots" || gameId === "coinflip" || gameId === "roulette";
   const walletIsLinked =
     !walletAddress || linkedWallets === null
       ? true
@@ -243,8 +243,8 @@ export function GameEmbed({ gameId }: GameEmbedProps) {
       >
         {cabinetGame ? (
           <Link
-            href="/"
-            aria-label="Close and return to the site"
+            href="/games"
+            aria-label="Close and return to games"
             className="pointer-events-auto flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-black/70 text-white transition hover:bg-black"
           >
             <X className="h-5 w-5" />

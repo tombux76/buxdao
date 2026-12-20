@@ -125,6 +125,11 @@
         return total;
     }
 
+    function updateBalanceUI() {
+        var el = document.getElementById('token-balance');
+        if (el) el.textContent = tokenBalance.toFixed(2) + ' ' + getTokenLabel();
+    }
+
     function updateChipUI() {
         var el = document.getElementById('roulette-chips');
         if (el) el.textContent = chipBalance;
@@ -203,7 +208,7 @@
 
     function updateToCollectUI() {
         var el = document.getElementById('roulette-to-collect');
-        if (el) el.textContent = Math.floor(unclaimedRewards) + ' ' + getTokenLabel();
+        if (el) el.textContent = unclaimedRewards.toFixed(2) + ' ' + getTokenLabel();
     }
 
     function renderChipStacks() {
@@ -555,6 +560,8 @@
                     last10Results.push(result);
                     if (last10Results.length > 7) last10Results.shift();
                     renderLast10();
+                    var lastResultEl = document.getElementById('roulette-last-result');
+                    if (lastResultEl) lastResultEl.textContent = String(result);
                     lastBets = copyBets(betsSnapshot);
                     lastChipTypes = copyBets(chipTypes);
                     showWinMessage(profitChips);
@@ -667,6 +674,7 @@
             costPerChip = 1;
             unclaimedRewards = 0;
             chipBalance = 0;
+            updateBalanceUI();
             updateChipUI();
             updateStakedUI();
             updateRouletteButtonStates();
@@ -730,6 +738,7 @@
             if (fetchId !== balanceFetchId) return;
             if (serverBalance !== null) {
                 tokenBalance = serverBalance;
+                updateBalanceUI();
                 return;
             }
             if (!connection) initConnection();
@@ -742,6 +751,7 @@
                 .then(function (account) {
                     if (fetchId !== balanceFetchId) return;
                     tokenBalance = account ? Number(account.amount) / Math.pow(10, getTokenDecimals()) : 0;
+                    updateBalanceUI();
                 })
                 .catch(function (err) {
                     if (fetchId !== balanceFetchId) return;
@@ -750,6 +760,7 @@
                         console.warn('RPC rate limited. Balance may not update.');
                     } else if (errorMsg.indexOf('not found') >= 0 || errorMsg.indexOf('TokenAccountNotFoundError') >= 0) {
                         tokenBalance = 0;
+                        updateBalanceUI();
                     }
                 });
         });
@@ -768,6 +779,7 @@
                 if (costInput) {
                     var costToSet = ALLOWED_COST_PER_CHIP.indexOf(costPerChip) >= 0 ? costPerChip : 100;
                     costInput.value = String(costToSet);
+                    if (typeof window.syncRouletteSteppers === 'function') window.syncRouletteSteppers();
                 }
                 setCostPerChipLabel();
                 updateChipUI();
@@ -800,7 +812,10 @@
         var userPublicKey = new PublicKey(wallet);
         var treasuryPublicKey = new PublicKey(getTreasuryWallet());
         fetchServerBuxBalance().then(function (serverBalance) {
-            if (serverBalance !== null) tokenBalance = serverBalance;
+            if (serverBalance !== null) {
+                tokenBalance = serverBalance;
+                updateBalanceUI();
+            }
             if (tokenBalance < total) {
                 showMessage({ title: 'Insufficient balance', message: 'You need ' + total + ' ' + label + ' but only have ' + tokenBalance.toFixed(2) + ' ' + label + '.', isError: true });
                 return Promise.reject(new Error('INSUFFICIENT_BUX'));
@@ -1056,7 +1071,12 @@
         setupMessageModal();
         setCostPerChipLabel();
         showThree(0);
+        updateBalanceUI();
         updateChipUI();
+        if (typeof window.syncRouletteSteppers === 'function') window.syncRouletteSteppers();
+        var loaderBar = document.getElementById('slots-loader-bar');
+        if (loaderBar) loaderBar.style.width = '100%';
+        document.body.classList.add('slots-ready');
         updateToCollectUI();
         updateStakedUI();
         updateUndoButton();
@@ -1105,6 +1125,7 @@
                 tokenBalance = 0;
                 chipBalance = 0;
                 unclaimedRewards = 0;
+                updateBalanceUI();
                 updateChipUI();
                 updateToCollectUI();
                 updateRouletteButtonStates();
