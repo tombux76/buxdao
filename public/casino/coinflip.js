@@ -322,6 +322,12 @@ function updateButtonStates() {
   purchaseBtn.disabled = !buyEnabled;
   flipBtn.disabled = !flipEnabled;
   withdrawBtn.disabled = !collectEnabled;
+
+  const btnHeads = document.getElementById('btn-heads');
+  const btnTails = document.getElementById('btn-tails');
+  const pickLocked = isFlipping || isCollecting;
+  if (btnHeads) btnHeads.disabled = pickLocked;
+  if (btnTails) btnTails.disabled = pickLocked;
 }
 
 function setupSelectionButtons() {
@@ -368,6 +374,7 @@ async function loadPlayerData() {
         const opts = [100, 200, 300, 400, 500, 600, 700, 800, 900, 1000];
         const nearest = opts.reduce((a, b) => Math.abs(b - data.costPerFlip) < Math.abs(a - data.costPerFlip) ? b : a);
         costSelect.value = String(nearest);
+        if (typeof window.syncCoinSteppers === 'function') window.syncCoinSteppers();
       }
     }
     updateDisplay();
@@ -809,6 +816,33 @@ function setupControls() {
   });
 }
 
+function setLoaderProgress(done, total) {
+  const bar = document.getElementById('slots-loader-bar');
+  if (bar) bar.style.width = `${Math.round((done / total) * 100)}%`;
+}
+
+function preloadCoinImages() {
+  const sources = ['images/bux-heads.png', 'images/bux-tails.png'];
+  let done = 0;
+  setLoaderProgress(0, sources.length);
+  return Promise.all(sources.map(function (src) {
+    return new Promise(function (resolve) {
+      const img = new Image();
+      const finish = function () {
+        done += 1;
+        setLoaderProgress(done, sources.length);
+        resolve();
+      };
+      img.onload = function () {
+        if (img.decode) img.decode().then(finish).catch(finish);
+        else finish();
+      };
+      img.onerror = finish;
+      img.src = src;
+    });
+  }));
+}
+
 document.addEventListener('DOMContentLoaded', function () {
   setCurrencyLabels();
   setupMessageModal();
@@ -822,7 +856,12 @@ document.addEventListener('DOMContentLoaded', function () {
   const flipsEl = document.getElementById('number-of-flips');
   if (costEl) costEl.value = '100';
   if (flipsEl) flipsEl.value = '10';
+  if (typeof window.syncCoinSteppers === 'function') window.syncCoinSteppers();
   setCoinIdle('heads');
   updateDisplay();
   updateButtonStates();
+
+  preloadCoinImages().then(function () {
+    document.body.classList.add('slots-ready');
+  });
 });

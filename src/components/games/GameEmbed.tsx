@@ -61,6 +61,7 @@ export function GameEmbed({ gameId }: GameEmbedProps) {
   const mobileMenuRef = useRef<HTMLDivElement>(null);
 
   const walletAddress = publicKey?.toBase58() ?? iframeWallet;
+  const cabinetGame = gameId === "slots" || gameId === "coinflip";
   const walletIsLinked =
     !walletAddress || linkedWallets === null
       ? true
@@ -235,12 +236,12 @@ export function GameEmbed({ gameId }: GameEmbedProps) {
     <div className="fixed inset-0 z-[80] flex flex-col bg-bg-deep">
       <header
         className={
-          gameId === "slots"
+          cabinetGame
             ? "pointer-events-none absolute inset-x-0 top-0 z-[90] flex items-center justify-between px-3 py-3"
             : "flex shrink-0 items-center gap-3 border-b border-border bg-bg-elevated px-4 py-3"
         }
       >
-        {gameId === "slots" ? (
+        {cabinetGame ? (
           <Link
             href="/"
             aria-label="Close and return to the site"
@@ -257,12 +258,12 @@ export function GameEmbed({ gameId }: GameEmbedProps) {
             <span className="hidden sm:inline">Back to games</span>
           </Link>
         )}
-        {gameId === "slots" ? <div className="flex-1" /> : null}
-        <div className={`flex min-w-0 flex-1 items-center justify-center gap-2.5 ${gameId === "slots" ? "hidden" : ""}`}>
+        {cabinetGame ? <div className="flex-1" /> : null}
+        <div className={`flex min-w-0 flex-1 items-center justify-center gap-2.5 ${cabinetGame ? "hidden" : ""}`}>
           {thumbnail ? (
             <div
               className={`relative h-8 w-8 shrink-0 overflow-hidden sm:h-9 sm:w-9 ${
-                gameId === "slots" ? "scale-110" : ""
+                cabinetGame ? "scale-110" : ""
               }`}
             >
               <Image
@@ -277,12 +278,12 @@ export function GameEmbed({ gameId }: GameEmbedProps) {
           ) : null}
           <span className="truncate text-sm font-semibold">{displayName}</span>
         </div>
-        <div className={`flex items-center gap-1.5 sm:gap-2 ${gameId === "slots" ? "pointer-events-auto" : ""}`}>
+        <div className={`flex items-center gap-1.5 sm:gap-2 ${cabinetGame ? "pointer-events-auto" : ""}`}>
           <button
             type="button"
             onClick={() => postToIframe({ type: "TOGGLE_MUSIC" })}
             className={`rounded-lg p-2 ${
-              gameId === "slots"
+              cabinetGame
                 ? "bg-black/70 text-white hover:bg-black"
                 : "text-muted hover:bg-bg-surface hover:text-foreground"
             }`}

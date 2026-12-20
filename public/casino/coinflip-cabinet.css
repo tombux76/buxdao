@@ -1,0 +1,184 @@
+/* Coin flip cabinet. Loaded after the slots cabinet so the shared chrome stays. */
+
+body.coinflip-page .coin-bezel {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
+}
+
+body.coinflip-page .coin-stage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    padding: 12px;
+}
+
+body.coinflip-page .coin-flip-wrapper {
+    perspective: 900px;
+    width: min(42vh, 280px);
+    height: min(42vh, 280px);
+    flex: 0 1 auto;
+}
+
+body.coinflip-page .coin-spinner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transform: rotateY(0deg);
+}
+
+body.coinflip-page .coin-face {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: contain;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.45));
+}
+
+body.coinflip-page .coin-face-heads {
+    transform: rotateY(0deg);
+}
+
+body.coinflip-page .coin-face-tails {
+    transform: rotateY(180deg);
+}
+
+body.coinflip-page .coin-pick {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+body.coinflip-page .make-selection-text {
+    margin: 0;
+    font-family: "Orbitron", sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #f3e2b4;
+}
+
+body.coinflip-page .coin-pick-row {
+    display: flex;
+    gap: 12px;
+}
+
+body.coinflip-page .btn-selection {
+    min-width: 120px;
+    padding: 12px 22px;
+    border-radius: 14px;
+    border: 1px solid rgba(232, 196, 110, 0.45);
+    background: #1a140c;
+    color: #ffe7a3;
+    font-family: "Changa One", system-ui, sans-serif;
+    font-size: 20px;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+}
+
+body.coinflip-page .btn-selection:hover:not(:disabled) {
+    background: #2a2116;
+    border-color: #ffe7a3;
+}
+
+body.coinflip-page .btn-selection.selected,
+body.coinflip-page .btn-selection.selected:hover:not(:disabled) {
+    color: #2a1600;
+    background: linear-gradient(180deg, #ffe7a3, #e0a83a);
+    border-color: #ffe7a3;
+}
+
+body.coinflip-page .flip-result {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 20;
+    padding: 8px 18px;
+    border-radius: 999px;
+    background: rgba(8, 6, 4, 0.78);
+    border: 1px solid rgba(255, 231, 163, 0.7);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+    text-align: center;
+}
+
+body.coinflip-page .flip-result h2 {
+    margin: 0;
+    font-family: "Orbitron", sans-serif;
+    font-size: clamp(22px, 4vw, 36px);
+    color: #ffe7a3;
+}
+
+body.coinflip-page .flip-result p {
+    display: block !important;
+    margin: 4px 0 0;
+    color: #f6f1e4;
+}
+
+body.coinflip-page .btn-selection:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+@media (max-width: 720px) {
+    body.coinflip-page .coin-flip-wrapper {
+        width: min(34vh, 180px);
+        height: min(34vh, 180px);
+    }
+
+    body.coinflip-page .btn-selection {
+        min-width: 96px;
+        padding: 10px 16px;
+        font-size: 18px;
+    }
+
+    body.coinflip-page .cabinet-hud {
+        grid-template-columns: 1.2fr 0.55fr 1.2fr;
+    }
+
+    body.coinflip-page .readout {
+        padding: 6px 8px 8px;
+    }
+
+    body.coinflip-page .readout-value {
+        font-size: 12px;
+    }
+
+    body.coinflip-page .cabinet-deck {
+        flex-direction: column;
+    }
+
+    body.coinflip-page .spin-dock {
+        flex: 0 0 72px;
+        width: 100%;
+    }
+
+    body.coinflip-page .spin-hint {
+        bottom: 8px;
+    }
+
+    body.coinflip-page .stepper-btn {
+        width: 34px;
+        height: 34px;
+    }
+
+    body.coinflip-page .stepper-value {
+        font-size: 12px;
+    }
+}

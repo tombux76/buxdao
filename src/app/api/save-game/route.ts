@@ -2,6 +2,12 @@ import { after, type NextRequest } from "next/server";
 import { runCasinoHandler } from "@/lib/casino/node-handler";
 import { runGuardedCasinoPost } from "@/lib/casino/guarded-handler";
 import {
+  announceCoinflipPurchase,
+  announceCoinflipWin,
+  coinflipPurchaseFromBody,
+  coinflipWinFromResponse,
+} from "@/lib/casino/coinflip-discord";
+import {
   announceSlotsPurchase,
   announceSlotsWin,
   loadSlotsPlayerIdentity,
@@ -31,18 +37,27 @@ export async function POST(request: NextRequest) {
     payload = null;
   }
 
-  const purchase = slotsPurchaseFromBody(body);
-  const win = slotsWinFromResponse(body, payload);
+  const slotsPurchase = slotsPurchaseFromBody(body);
+  const slotsWin = slotsWinFromResponse(body, payload);
+  const coinflipPurchase = coinflipPurchaseFromBody(body);
+  const coinflipWin = coinflipWinFromResponse(body, payload);
 
-  if (purchase || win) {
-    const walletAddress = purchase?.walletAddress || win?.walletAddress || "";
+  if (slotsPurchase || slotsWin || coinflipPurchase || coinflipWin) {
+    const walletAddress =
+      slotsPurchase?.walletAddress ||
+      slotsWin?.walletAddress ||
+      coinflipPurchase?.walletAddress ||
+      coinflipWin?.walletAddress ||
+      "";
     const identity = walletAddress ? await loadSlotsPlayerIdentity(walletAddress) : undefined;
     after(async () => {
       try {
-        if (purchase) await announceSlotsPurchase({ ...purchase, identity });
-        if (win) await announceSlotsWin({ ...win, identity });
+        if (slotsPurchase) await announceSlotsPurchase({ ...slotsPurchase, identity });
+        if (slotsWin) await announceSlotsWin({ ...slotsWin, identity });
+        if (coinflipPurchase) await announceCoinflipPurchase({ ...coinflipPurchase, identity });
+        if (coinflipWin) await announceCoinflipWin({ ...coinflipWin, identity });
       } catch (error) {
-        console.error("Slots Discord notification failed:", error);
+        console.error("Casino Discord notification failed:", error);
       }
     });
   }
