@@ -604,21 +604,24 @@ async function doFlip() {
   spinCoinToResult(result);
 
   setTimeout(() => {
-    const resultEl = document.getElementById('flip-result');
-    const resultMsg = document.getElementById('flip-result-message');
-    const resultAmount = document.getElementById('flip-result-amount');
-    if (resultEl && resultMsg && resultAmount) {
-      resultMsg.textContent = result === selectedSide ? 'You win!' : 'You lose';
-      resultAmount.textContent = won > 0 ? `${won.toFixed(2)} ${getTokenLabel()}` : '';
-      resultEl.style.display = 'block';
-      setTimeout(() => { resultEl.style.display = 'none'; }, 2000);
-    }
+    try {
+      const resultEl = document.getElementById('flip-result');
+      const resultMsg = document.getElementById('flip-result-message');
+      const resultAmount = document.getElementById('flip-result-amount');
+      if (resultEl && resultMsg && resultAmount) {
+        resultMsg.textContent = result === selectedSide ? 'You win!' : 'You lose';
+        resultAmount.textContent = won > 0 ? `${won.toFixed(2)} ${getTokenLabel()}` : '';
+        resultEl.style.display = 'block';
+        setTimeout(() => { resultEl.style.display = 'none'; }, 2000);
+      }
 
-    loadGameStats();
-    loadLeaderboard('flips');
-    updateDisplay();
-    updateButtonStates();
-    isFlipping = false;
+      loadGameStats();
+      loadLeaderboard('flips');
+      updateDisplay();
+    } finally {
+      isFlipping = false;
+      updateButtonStates();
+    }
   }, COIN_SPIN_DURATION_MS);
 }
 
