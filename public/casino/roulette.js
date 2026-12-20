@@ -113,6 +113,15 @@
         return RED_NUMBERS.indexOf(num) !== -1 ? '#b91c1c' : '#1c1917';
     }
 
+    function paintTableNumberColors() {
+        document.querySelectorAll('.roulette-num[data-num]').forEach(function (cell) {
+            var num = Number(cell.getAttribute('data-num'));
+            var isRed = RED_NUMBERS.indexOf(num) !== -1;
+            cell.classList.toggle('roulette-red', isRed);
+            cell.classList.toggle('roulette-black', !isRed);
+        });
+    }
+
     function getBetKey(el) {
         var key = el.getAttribute('data-num');
         if (key != null) return String(key);
@@ -1077,6 +1086,7 @@
     function init() {
         setupMessageModal();
         setCostPerChipLabel();
+        paintTableNumberColors();
         showThree(0);
         updateBalanceUI();
         updateChipUI();
