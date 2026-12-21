@@ -590,15 +590,47 @@ body.slots-page .reel.is-win {
         border-radius: 20px;
     }
 
-    .spin-dock {
-        flex-basis: 92px;
+    .cabinet-deck {
+        flex-direction: column;
     }
 
-    .rail-actions {
-        width: 88px;
+    .spin-dock {
+        flex: 0 0 72px;
+        width: 100%;
+    }
+
+    .readout-value {
+        font-size: 12px;
     }
 
     .cabinet-rail {
+        grid-template-columns: 1fr 1fr;
         gap: 6px;
+    }
+
+    .rail-actions {
+        grid-column: 1 / -1;
+        flex-direction: row;
+        width: 100%;
+    }
+
+    .stepper {
+        gap: 4px;
+        padding: 4px;
+    }
+
+    .stepper-btn {
+        width: 32px;
+        height: 32px;
+        font-size: 18px;
+    }
+
+    .stepper-value {
+        font-size: 13px;
+    }
+
+    .rail-actions .rail-btn {
+        height: 36px !important;
+        min-height: 36px !important;
     }
 }

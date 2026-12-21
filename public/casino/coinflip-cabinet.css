@@ -173,12 +173,28 @@ body.coinflip-page .btn-selection:disabled {
         bottom: 8px;
     }
 
+    body.coinflip-page .cabinet-rail {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    body.coinflip-page .rail-actions {
+        grid-column: 1 / -1;
+        flex-direction: row;
+        width: 100%;
+    }
+
+    body.coinflip-page .stepper {
+        gap: 4px;
+        padding: 4px;
+    }
+
     body.coinflip-page .stepper-btn {
-        width: 34px;
-        height: 34px;
+        width: 32px;
+        height: 32px;
+        font-size: 18px;
     }
 
     body.coinflip-page .stepper-value {
-        font-size: 12px;
+        font-size: 13px;
     }
 }
