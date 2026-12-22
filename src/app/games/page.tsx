@@ -12,7 +12,8 @@ export default function GamesPage() {
   const cards = games.filter((g) => g.category === "cards");
 
   return (
-    <div className="space-y-12">
+    <div className="games-page space-y-12">
+      <div className="games-page-bg" aria-hidden />
       <SectionHeader
         eyebrow="Games"
         title="Play in the ecosystem"
