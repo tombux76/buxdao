@@ -200,3 +200,194 @@ body.roulette-page .roulette-center-bottom .roulette-outside-bet {
         font-size: 10px;
     }
 }
+
+/* Narrow phones: keep the table, reel, and controls inside the cabinet. */
+@media (max-width: 767px) {
+    body.roulette-page .slots-container {
+        padding: 8px !important;
+    }
+
+    body.roulette-page .cabinet {
+        padding: 8px;
+        border-radius: 18px;
+    }
+
+    body.roulette-page .cabinet-info {
+        margin-bottom: 8px;
+        padding: 8px 10px;
+    }
+
+    body.roulette-page .roulette-bezel {
+        padding: 6px;
+        border-radius: 16px;
+    }
+
+    body.roulette-page .roulette-two-col {
+        gap: 4px;
+    }
+
+    body.roulette-page .roulette-left-col {
+        flex: 0 0 clamp(90px, 28vw, 116px);
+        width: clamp(90px, 28vw, 116px);
+        min-width: 0;
+        max-width: 116px;
+    }
+
+    body.roulette-page .roulette-right-col {
+        min-width: 0;
+        padding: 0;
+    }
+
+    body.roulette-page .roulette-chip-selector-wrap {
+        padding: 2px 0;
+        margin-bottom: 4px;
+    }
+
+    body.roulette-page .roulette-left-col .roulette-chip-selector {
+        max-width: 100%;
+        gap: 3px;
+    }
+
+    body.roulette-page .roulette-left-col .roulette-chip {
+        width: clamp(20px, 6vw, 26px);
+        height: clamp(20px, 6vw, 26px);
+        font-size: 8px;
+    }
+
+    body.roulette-page .roulette-reel-last10-wrap {
+        margin-top: 4px;
+        padding: 2px 0;
+    }
+
+    body.roulette-page .roulette-reel-and-last10 {
+        gap: 3px;
+        max-width: 100%;
+    }
+
+    body.roulette-page .roulette-left-col .roulette-reel-wrap,
+    body.roulette-page .roulette-reel-wrap {
+        --reel-scale: 0.46;
+        width: calc(120px * var(--reel-scale));
+        height: calc(200px * var(--reel-scale));
+        transform: none;
+    }
+
+    body.roulette-page .roulette-reel {
+        width: 120px;
+        height: 200px;
+        min-height: 0;
+        transform: scale(var(--reel-scale, 0.46));
+        transform-origin: top left;
+    }
+
+    body.roulette-page .roulette-last-10-list {
+        width: 18px;
+        flex-basis: 18px;
+        min-width: 18px;
+    }
+
+    body.roulette-page .roulette-last-10-num {
+        width: 18px;
+        height: 18px;
+        min-width: 18px;
+        font-size: 9px;
+    }
+
+    body.roulette-page .roulette-btn-round {
+        width: 32px;
+        height: 32px;
+    }
+
+    body.roulette-page .roulette-btn-round svg {
+        width: 16px;
+        height: 16px;
+    }
+
+    body.roulette-page .roulette-table-wrap {
+        padding: 1px;
+    }
+
+    body.roulette-page .roulette-table {
+        width: 100%;
+        height: 100%;
+        padding: 2px;
+    }
+
+    body.roulette-page .roulette-table-body {
+        gap: 2px;
+        min-width: 0;
+    }
+
+    body.roulette-page .roulette-outside-left,
+    body.roulette-page .roulette-dozens-right {
+        flex: 0 0 clamp(15px, 4.6vw, 20px);
+        width: clamp(15px, 4.6vw, 20px);
+        min-width: 0;
+        max-width: 20px;
+    }
+
+    body.roulette-page .roulette-outside-left .roulette-outside-bet,
+    body.roulette-page .roulette-dozens-right .roulette-outside-bet {
+        font-size: clamp(6px, 1.9vw, 8px);
+    }
+
+    body.roulette-page .roulette-table-center,
+    body.roulette-page .roulette-table-grid,
+    body.roulette-page .roulette-num,
+    body.roulette-page .roulette-zero-cell {
+        min-width: 0;
+    }
+
+    body.roulette-page .roulette-num,
+    body.roulette-page .roulette-zero-cell {
+        font-size: clamp(9px, 2.7vw, 12px);
+    }
+
+    body.roulette-page .roulette-center-bottom {
+        min-height: 16px;
+    }
+
+    body.roulette-page .roulette-center-bottom .roulette-outside-bet {
+        font-size: clamp(6px, 1.9vw, 9px);
+        padding: 0;
+        letter-spacing: -0.03em;
+    }
+
+    body.roulette-page .cabinet-hud {
+        gap: 4px;
+    }
+
+    body.roulette-page .readout {
+        min-width: 0;
+        padding: 6px;
+    }
+
+    body.roulette-page .readout-value {
+        font-size: clamp(9px, 2.6vw, 12px);
+    }
+
+    body.roulette-page .stepper-btn {
+        width: 28px;
+        height: 28px;
+        font-size: 16px;
+    }
+
+    body.roulette-page .stepper-value {
+        font-size: clamp(9px, 2.5vw, 12px);
+    }
+}
+
+@media (max-width: 767px) and (max-height: 680px) {
+    body.roulette-page .cabinet-info {
+        margin-bottom: 6px;
+        padding: 6px 8px;
+    }
+
+    body.roulette-page .spin-dock {
+        flex-basis: 58px;
+    }
+
+    body.roulette-page .spin-orb {
+        min-height: 58px;
+    }
+}
