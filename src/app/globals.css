@@ -181,3 +181,90 @@ main:has(.games-page) {
     display: block;
   }
 }
+
+.games-snowfall {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  overflow: hidden;
+}
+
+.games-snowfall span {
+  position: absolute;
+  top: -8%;
+  color: rgba(255, 255, 255, 0.88);
+  text-shadow: 0 0 10px rgba(210, 235, 255, 0.85);
+  animation-name: games-snowfall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes games-snowfall {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate3d(18px, 110vh, 0) rotate(240deg);
+    opacity: 0.2;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .games-snowfall span {
+    animation: none;
+    opacity: 0.4;
+    top: 12%;
+  }
+}
+
+.bonus-comp-tile summary::-webkit-details-marker {
+  display: none;
+}
+
+.bonus-comp-tile[open] .bonus-comp-chevron {
+  transform: rotate(180deg);
+}
+
+.bonus-comp-snow {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.bonus-comp-snow span {
+  position: absolute;
+  top: -12%;
+  color: rgba(255, 255, 255, 0.95);
+  text-shadow: 0 0 10px rgba(210, 235, 255, 0.9);
+  animation-name: bonus-comp-snowfall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes bonus-comp-snowfall {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate3d(12px, 140%, 0) rotate(220deg);
+    opacity: 0.15;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bonus-comp-snow span {
+    animation: none;
+    opacity: 0.45;
+    top: 18%;
+  }
+}

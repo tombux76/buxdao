@@ -10,6 +10,7 @@ import {
 const ROULETTE_CHANNEL_ID =
   process.env.DISCORD_ROULETTE_CHANNEL_ID?.trim() || "1584259789498745004";
 const CASINO_THUMBNAIL_PATH = "/products/casino.png";
+const CASINO_PURCHASE_IMAGE_PATH = "/products/casino-purchase.jpg";
 const MAX_COST_PER_CHIP = 1500;
 const RED_NUMBERS = new Set([1, 3, 5, 7, 9, 12, 14, 16, 18, 19, 21, 23, 25, 27, 30, 32, 34, 36]);
 
@@ -21,6 +22,10 @@ type DiscordFile = {
 
 function casinoThumbnailUrl(): string {
   return absoluteSiteUrl(CASINO_THUMBNAIL_PATH);
+}
+
+function casinoPurchaseImageUrl(): string {
+  return absoluteSiteUrl(CASINO_PURCHASE_IMAGE_PATH);
 }
 
 function roulettePlayUrl(): string {
@@ -174,6 +179,7 @@ export async function announceRoulettePurchase(params: {
     description: `**${identity.displayName}** bought **${params.chips.toLocaleString()} chips** for **${formatBux(totalBux)} BUX**.`,
     color: 0x3dd6f5,
     thumbnail: { url: casinoThumbnailUrl() },
+    image: { url: casinoPurchaseImageUrl() },
     fields: [
       { name: "Chips", value: params.chips.toLocaleString(), inline: true },
       { name: "BUX value", value: `${formatBux(totalBux)} BUX`, inline: true },

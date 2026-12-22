@@ -4,6 +4,7 @@ import { SectionHeader } from "@/components/ui/SectionHeader";
 import { BonusCompLeaderboard } from "@/components/games/BonusCompLeaderboard";
 import { CasinoGamesSection } from "@/components/games/CasinoGamesSection";
 import { GamesPageBackground } from "@/components/games/GamesPageBackground";
+import { GamesSnowfall } from "@/components/games/GamesSnowfall";
 import { games, pageMeta } from "@/content/site";
 import { getBonusCompLeaderboard, type BonusCompLeaderboard as BonusCompData } from "@/lib/casino/bonus-comp";
 import { buildPageMetadata } from "@/lib/seo";
@@ -27,6 +28,7 @@ export default async function GamesPage() {
   return (
     <div className="games-page space-y-12">
       <GamesPageBackground />
+      <GamesSnowfall />
       <SectionHeader
         eyebrow="Games"
         title="Play in the ecosystem"

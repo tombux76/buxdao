@@ -8,6 +8,7 @@ import { getDiscordBotToken } from "@/lib/nft-activity/config";
 const SLOTS_CHANNEL_ID =
   process.env.DISCORD_SLOTS_CHANNEL_ID?.trim() || "1584256598761803976";
 const CASINO_THUMBNAIL_PATH = "/products/casino.png";
+const CASINO_PURCHASE_IMAGE_PATH = "/products/casino-purchase.jpg";
 const MAX_COST_PER_SPIN = 1500;
 
 export type SlotsPlayerIdentity = {
@@ -23,6 +24,10 @@ type DiscordFile = {
 
 function casinoThumbnailUrl(): string {
   return absoluteSiteUrl(CASINO_THUMBNAIL_PATH);
+}
+
+function casinoPurchaseImageUrl(): string {
+  return absoluteSiteUrl(CASINO_PURCHASE_IMAGE_PATH);
 }
 
 function slotsPlayUrl(): string {
@@ -191,6 +196,7 @@ export async function announceSlotsPurchase(params: {
     description: `**${identity.displayName}** bought **${params.spins.toLocaleString()} spins** for **${formatBux(totalBux)} BUX**.`,
     color: 0x3dd6f5,
     thumbnail: { url: casinoThumbnailUrl() },
+    image: { url: casinoPurchaseImageUrl() },
     fields: [
       { name: "Spins", value: params.spins.toLocaleString(), inline: true },
       { name: "BUX value", value: `${formatBux(totalBux)} BUX`, inline: true },
