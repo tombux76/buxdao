@@ -797,6 +797,7 @@ async function loadLeaderboard(sortBy) {
             <div class="leaderboard-stats">
               <div class="leaderboard-stat"><span class="stat-label">Flips:</span> <span class="stat-value">${(player.totalFlips ?? player.totalPlays ?? 0).toLocaleString()}</span></div>
               <div class="leaderboard-stat"><span class="stat-label">Won:</span> <span class="stat-value">${(player.totalWon || 0).toFixed(2)} ${getTokenLabel()}</span></div>
+              <div class="leaderboard-stat"><span class="stat-label">Win %:</span> <span class="stat-value">${(player.winRate || 0).toFixed(2)}%</span></div>
             </div>
           </div>
         `).join('');

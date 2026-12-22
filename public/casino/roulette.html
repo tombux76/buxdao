@@ -88,6 +88,7 @@
                         <span>Last</span>
                         <span id="roulette-last-result">—</span>
                     </div>
+                    <button id="leaderboard-btn" class="cabinet-chip" type="button">Leaderboard</button>
                 </div>
 
                 <div class="slot-machine-main cabinet-stage">
@@ -279,6 +280,27 @@
         </div>
     </div>
 
+    <div id="leaderboard-modal" class="leaderboard-modal">
+        <div class="leaderboard-modal-content">
+            <div class="leaderboard-modal-header">
+                <h2>Leaderboard</h2>
+                <button id="close-leaderboard-modal" class="close-modal-btn" type="button">&times;</button>
+            </div>
+            <div class="leaderboard-modal-body">
+                <div class="leaderboard-sort">
+                    <label for="leaderboard-sort">Sort by:</label>
+                    <select id="leaderboard-sort">
+                        <option value="spins">Most Spins</option>
+                        <option value="won">Most Won</option>
+                        <option value="winRate">Best Win %</option>
+                    </select>
+                </div>
+                <div id="leaderboard-loading" class="leaderboard-loading" style="display: none;">Loading...</div>
+                <div id="leaderboard-list" class="leaderboard-list"></div>
+            </div>
+        </div>
+    </div>
+
     <div id="message-modal" class="message-modal">
         <div class="message-modal-content">
             <div class="message-modal-header">
@@ -336,6 +358,6 @@
         })();
     </script>
     <script src="casino-player.js"></script>
-    <script src="roulette.js?v=6"></script>
+    <script src="roulette.js?v=7"></script>
 </body>
 </html>

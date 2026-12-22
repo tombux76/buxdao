@@ -1083,8 +1083,66 @@
             });
     }
 
+    function setupLeaderboard() {
+        var openBtn = document.getElementById('leaderboard-btn');
+        var modal = document.getElementById('leaderboard-modal');
+        var closeBtn = document.getElementById('close-leaderboard-modal');
+        var sortSelect = document.getElementById('leaderboard-sort');
+        if (!modal) return;
+        if (openBtn) {
+            openBtn.addEventListener('click', function () {
+                modal.classList.add('show');
+                loadLeaderboard(sortSelect ? sortSelect.value : 'spins');
+            });
+        }
+        if (closeBtn) closeBtn.addEventListener('click', function () { modal.classList.remove('show'); });
+        modal.addEventListener('click', function (e) {
+            if (e.target === modal) modal.classList.remove('show');
+        });
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && modal.classList.contains('show')) modal.classList.remove('show');
+        });
+        if (sortSelect) sortSelect.addEventListener('change', function (e) { loadLeaderboard(e.target.value); });
+    }
+
+    async function loadLeaderboard(sortBy) {
+        var loadingEl = document.getElementById('leaderboard-loading');
+        var listEl = document.getElementById('leaderboard-list');
+        if (loadingEl) loadingEl.style.display = 'block';
+        if (listEl) listEl.innerHTML = '';
+        try {
+            var tokenUsed = (typeof window.__ROULETTE_TOKEN__ !== 'undefined' ? window.__ROULETTE_TOKEN__ : 'bux');
+            var response = await fetch('/api/leaderboard?gameType=roulette&tokenUsed=' + encodeURIComponent(tokenUsed) + '&sortBy=' + encodeURIComponent(sortBy || 'spins') + '&limit=100');
+            if (!response.ok) throw new Error('Failed to load leaderboard');
+            var data = await response.json();
+            if (data.error) throw new Error(data.error);
+            if (listEl && data.leaderboard) {
+                if (data.leaderboard.length === 0) {
+                    listEl.innerHTML = '<p style="text-align:center;color:#888;padding:20px;">No players yet. Be the first!</p>';
+                } else {
+                    listEl.innerHTML = data.leaderboard.map(function (player, index) {
+                        var totalSpins = player.totalSpins ?? player.totalPlays ?? 0;
+                        return '<div class="leaderboard-item">' +
+                            '<div class="leaderboard-rank">#' + (index + 1) + '</div>' +
+                            '<div class="leaderboard-wallet">' + (player.displayAddress || player.displayName || 'Player') + '</div>' +
+                            '<div class="leaderboard-stats">' +
+                            '<div class="leaderboard-stat"><span class="stat-label">Spins:</span> <span class="stat-value">' + Number(totalSpins).toLocaleString() + '</span></div>' +
+                            '<div class="leaderboard-stat"><span class="stat-label">Won:</span> <span class="stat-value">' + (player.totalWon || 0).toFixed(2) + ' ' + getTokenLabel() + '</span></div>' +
+                            '<div class="leaderboard-stat"><span class="stat-label">Win %:</span> <span class="stat-value">' + (player.winRate || 0).toFixed(2) + '%</span></div>' +
+                            '</div></div>';
+                    }).join('');
+                }
+            }
+        } catch (e) {
+            if (listEl) listEl.innerHTML = '<p style="text-align:center;color:#c00;">Failed to load leaderboard.</p>';
+        } finally {
+            if (loadingEl) loadingEl.style.display = 'none';
+        }
+    }
+
     function init() {
         setupMessageModal();
+        setupLeaderboard();
         setCostPerChipLabel();
         paintTableNumberColors();
         showThree(0);
