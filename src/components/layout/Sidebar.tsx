@@ -10,7 +10,6 @@ import {
   Gem,
   Home,
   Shirt,
-  Sprout,
   Users,
 } from "lucide-react";
 import { BrandMark } from "./BrandMark";
@@ -20,7 +19,6 @@ import { navItems } from "@/content/site";
 const icons: Record<string, ReactNode> = {
   "/": <Home className="h-4 w-4" />,
   "/collections": <Gem className="h-4 w-4" />,
-  "/staking": <Sprout className="h-4 w-4" />,
   "/games": <Gamepad2 className="h-4 w-4" />,
   "/merch": <Shirt className="h-4 w-4" />,
   "/hub": <Users className="h-4 w-4" />,

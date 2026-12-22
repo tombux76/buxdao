@@ -16,6 +16,15 @@ const casinoApiIncludes = Object.fromEntries(
 const nextConfig: NextConfig = {
   outputFileTracingIncludes: casinoApiIncludes,
   serverExternalPackages: ["@neondatabase/serverless", "sharp"],
+  async redirects() {
+    return [
+      {
+        source: "/staking",
+        destination: "/collections",
+        permanent: true,
+      },
+    ];
+  },
 };
 
 export default nextConfig;

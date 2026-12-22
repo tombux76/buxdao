@@ -1,23 +1,25 @@
 import Image from "next/image";
+import { ArrowUpRight } from "lucide-react";
 import { Card } from "./Card";
+import { Badge } from "./Badge";
 import type { CollectionWithStats } from "@/lib/collections";
 
+export type CollectionTile = CollectionWithStats & {
+  staked: string;
+  percentStaked: string;
+  dailyYield: string;
+};
+
 type CollectionCardProps = {
-  collection: CollectionWithStats;
+  collection: CollectionTile;
 };
 
 function StatRow({
-  collection,
+  values,
   stats,
 }: {
-  collection: CollectionWithStats;
-  stats: {
-    label: string;
-    key: keyof Pick<
-      CollectionWithStats,
-      "floor" | "volume24h" | "totalVolume" | "supply" | "listed" | "percentListed"
-    >;
-  }[];
+  values: Record<string, string>;
+  stats: { label: string; key: string }[];
 }) {
   return (
     <dl className="grid grid-cols-3 border-t border-border-gold/30">
@@ -30,7 +32,7 @@ function StatRow({
         >
           <dt className="text-xs uppercase tracking-wide text-muted">{stat.label}</dt>
           <dd className="mt-1 font-mono text-sm font-semibold text-foreground sm:text-base lg:text-lg">
-            {collection[stat.key]}
+            {values[stat.key]}
           </dd>
         </div>
       ))}
@@ -56,10 +58,18 @@ export function CollectionCard({ collection }: CollectionCardProps) {
         <div className="flex min-w-0 flex-1 flex-col">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border-gold/30 px-4 py-4 sm:px-5">
             <div className="min-w-0">
-              <h3 className="text-xl font-semibold sm:text-2xl">{collection.name}</h3>
+              <div className="flex flex-wrap items-center gap-2">
+                <h3 className="text-xl font-semibold sm:text-2xl">{collection.name}</h3>
+                <Badge variant={collection.stakeLive ? "live" : "soon"}>
+                  {collection.stakeLive ? "staking live" : "staking soon"}
+                </Badge>
+              </div>
               <p className="font-mono text-xs text-muted">{collection.id}</p>
+              <p className="mt-1 font-mono text-sm text-accent-gold sm:text-base">
+                {collection.dailyBuxYield} $BUX <span className="text-muted">/ day</span>
+              </p>
             </div>
-            <div className="flex shrink-0 flex-wrap items-center gap-2">
+            <div className="flex w-full flex-wrap items-center gap-2 sm:w-auto sm:shrink-0">
               <a
                 href={collection.orbisUrl}
                 target="_blank"
@@ -88,11 +98,28 @@ export function CollectionCard({ collection }: CollectionCardProps) {
                   className="h-9 w-auto max-w-full rounded-md object-contain sm:h-10"
                 />
               </a>
+              <a
+                href={collection.graveStakeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`inline-flex w-full items-center justify-center gap-1.5 rounded-xl border px-4 py-2.5 text-sm font-medium transition sm:w-auto ${
+                  collection.stakeLive
+                    ? "border-accent-cyan/40 bg-accent-cyan/10 text-accent-cyan hover:bg-accent-cyan/20"
+                    : "border-border bg-bg-surface text-muted"
+                }`}
+              >
+                Stake on GraveStake
+                <ArrowUpRight className="h-4 w-4" />
+              </a>
             </div>
           </div>
 
           <StatRow
-            collection={collection}
+            values={{
+              floor: collection.floor,
+              volume24h: collection.volume24h,
+              totalVolume: collection.totalVolume,
+            }}
             stats={[
               { label: "Floor price", key: "floor" },
               { label: "24hr volume", key: "volume24h" },
@@ -100,11 +127,27 @@ export function CollectionCard({ collection }: CollectionCardProps) {
             ]}
           />
           <StatRow
-            collection={collection}
+            values={{
+              supply: collection.supply,
+              listed: collection.listed,
+              percentListed: collection.percentListed,
+            }}
             stats={[
               { label: "Supply", key: "supply" },
               { label: "Listed", key: "listed" },
               { label: "% listed", key: "percentListed" },
+            ]}
+          />
+          <StatRow
+            values={{
+              staked: collection.staked,
+              percentStaked: collection.percentStaked,
+              dailyYield: collection.dailyYield,
+            }}
+            stats={[
+              { label: "Staked", key: "staked" },
+              { label: "% staked", key: "percentStaked" },
+              { label: "Daily yield", key: "dailyYield" },
             ]}
           />
         </div>

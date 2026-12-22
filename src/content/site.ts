@@ -45,11 +45,7 @@ export const pageMeta = {
   collections: {
     title: "Collections",
     description:
-      "Explore the five BUXDAO NFT collections — Fcked Catz, Money Monsters, A.I. BitBots, Money Monsters 3D, and Celebrity Catz.",
-  },
-  staking: {
-    title: "Staking",
-    description: "Stake your BUXDAO NFTs on GraveStake to earn $BUX every day.",
+      "Explore the five BUXDAO NFT collections and stake them on GraveStake to earn $BUX every day.",
   },
   games: {
     title: "Games",
@@ -88,8 +84,7 @@ export type NavItem = {
 
 export const navItems: NavItem[] = [
   { href: "/", label: "Home", description: "Ecosystem overview" },
-  { href: "/collections", label: "Collections", description: "5 NFT families" },
-  { href: "/staking", label: "Staking", description: "Stake on GraveStake" },
+  { href: "/collections", label: "Collections", description: "5 families & staking" },
   { href: "/games", label: "Games", description: "Casino & card games" },
   { href: "/merch", label: "Merch", description: "Printful store" },
   { href: "/hub", label: "Holder Hub", description: "Profile & cashout" },

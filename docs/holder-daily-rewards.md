@@ -4,7 +4,7 @@
 
 ## Why on hold
 
-GraveStake has optimised their fee structure. ~**98% of user costs are refundable rent fees** that are recouped automatically when users unstake. Given that, we are **not** switching back to the in-house daily rewards model for now. `/staking` remains the public staking path; GraveStake stays the production system.
+GraveStake has optimised their fee structure. ~**98% of user costs are refundable rent fees** that are recouped automatically when users unstake. Given that, we are **not** switching back to the in-house daily rewards model for now. `/collections` remains the public staking path; GraveStake stays the production system.
 
 Revisit this doc if fees, holder experience, or $BUX economics change.
 
@@ -26,7 +26,7 @@ Revisit this doc if fees, holder experience, or $BUX economics change.
 | Treasury | Same as casino: `TREASURY_WALLET` / `TREASURY_PRIVATE_KEY` |
 | Min claim | Any positive balance |
 | Claim fee | **0.0005 SOL** platform fee → `PROJECT_WALLET` |
-| UI | `/rewards` — **not in nav**; would replace `/staking` at go-live |
+| UI | `/rewards` — **not in nav**; would replace the staking section on `/collections` at go-live |
 | Multiplier stacking | Multiply all: `base × trait/rank × loyalty` |
 | Listing / escrow | Listing resets loyalty to 1.0× when NFT returns |
 | Legacy code | Rebuilt from scratch (not ported from old site) |
@@ -78,7 +78,7 @@ Everything is gated by **`HOLDER_REWARDS_ENABLED`** (`true` / `1` / `yes`). Defa
 
 ## Current production posture
 
-- **GraveStake** — active; `/staking` in nav unchanged.
+- **GraveStake** — active; staking lives on `/collections`.
 - **Daily rewards** — code shipped but **not live** until flag + go-live steps below.
 - **GitHub Action** — if repo secrets `POSTGRES_URL` and `HELIUS_API_KEY` are set, the workflow **will accrue** (script forces `HOLDER_REWARDS_ENABLED=true`). **Disable the workflow** in GitHub (**Actions → Holder rewards accrual → ⋮ → Disable workflow**) until we resume, or remove secrets.
 
@@ -97,7 +97,7 @@ Everything is gated by **`HOLDER_REWARDS_ENABLED`** (`true` / `1` / `yes`). Defa
      -H "Authorization: Bearer $HOLDER_REWARDS_CRON_SECRET"
    ```
 7. Smoke-test: link wallet on Hub → `/rewards` → manual accrual → claim flow.
-8. Nav: point **Staking** to `/rewards` (or replace `/staking` content); remove or redirect old GraveStake-first copy as needed.
+8. Nav: point staking on `/collections` to `/rewards` (or replace the staking section); remove or redirect old GraveStake-first copy as needed.
 9. Communicate to holders (wallet-held vs staked rules, bonuses, claim fee).
 
 ### Manual accrual (dev / catch-up)

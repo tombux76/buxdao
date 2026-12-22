@@ -11,7 +11,6 @@ import {
   Home,
   MoreHorizontal,
   Shirt,
-  Sprout,
   Users,
 } from "lucide-react";
 import { navItems } from "@/content/site";
@@ -22,7 +21,6 @@ const moreNav = navItems.slice(4);
 const icons: Record<string, ReactNode> = {
   "/": <Home className="h-5 w-5" />,
   "/collections": <Gem className="h-5 w-5" />,
-  "/staking": <Sprout className="h-5 w-5" />,
   "/games": <Gamepad2 className="h-5 w-5" />,
   "/merch": <Shirt className="h-5 w-5" />,
   "/hub": <Users className="h-5 w-5" />,

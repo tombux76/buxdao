@@ -1,6 +1,6 @@
 # GraveStake pools & BUX holder metrics
 
-**Production staking:** [GraveStake](https://gravestake.io) — see `/staking` on the site.
+**Production staking:** [GraveStake](https://gravestake.io) — see `/collections` on the site.
 
 **In-house daily rewards** (wallet-held NFTs, Hub-linked wallets) are **on hold** — built but not launched. See **[holder-daily-rewards.md](./holder-daily-rewards.md)** for status, spec, and resume checklist.
 
