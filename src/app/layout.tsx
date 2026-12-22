@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import { Geist_Mono } from "next/font/google";
-import { Space_Grotesk, Syne } from "next/font/google";
+import localFont from "next/font/local";
 import { AppShell } from "@/components/layout/AppShell";
 import { AuthSessionProvider } from "@/components/auth/AuthSessionProvider";
 import { HubAuthSync } from "@/components/hub/HubAuthSync";
@@ -9,20 +8,25 @@ import { LinkedWalletsProvider } from "@/hooks/useLinkedWallets";
 import { site } from "@/content/site";
 import "./globals.css";
 
-const spaceGrotesk = Space_Grotesk({
+const spaceGrotesk = localFont({
+  src: "./fonts/space-grotesk-latin-wght.woff2",
   variable: "--font-space-grotesk",
-  subsets: ["latin"],
+  display: "swap",
+  weight: "300 700",
 });
 
-const syne = Syne({
+const syne = localFont({
+  src: "./fonts/syne-latin-wght.woff2",
   variable: "--font-syne",
-  subsets: ["latin"],
-  weight: ["600", "700", "800"],
+  display: "swap",
+  weight: "400 800",
 });
 
-const geistMono = Geist_Mono({
+const geistMono = localFont({
+  src: "./fonts/geist-mono-latin-wght.woff2",
   variable: "--font-geist-mono",
-  subsets: ["latin"],
+  display: "swap",
+  weight: "100 900",
 });
 
 const metadataBaseUrl =
