@@ -4,6 +4,7 @@ import { ArrowRight } from "lucide-react";
 import { HeroCarousel } from "@/components/home/HeroCarousel";
 import { HeroActions } from "@/components/home/HeroActions";
 import { HeroTitle } from "@/components/home/HeroTitle";
+import { HomePageBackground } from "@/components/home/HomePageBackground";
 import { LiveProductStrip } from "@/components/ui/LiveProductStrip";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Card } from "@/components/ui/Card";
@@ -14,7 +15,8 @@ export const metadata: Metadata = buildPageMetadata({ ...pageMeta.home, path: "/
 
 export default function HomePage() {
   return (
-    <div className="space-y-12">
+    <div className="home-page space-y-12">
+      <HomePageBackground />
       <section className="grid gap-10 lg:grid-cols-2 lg:items-center lg:gap-12">
         <div className="order-2 lg:order-1">
           <HeroTitle title={hero.title} subtitle={hero.subtitle} />

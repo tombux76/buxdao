@@ -129,11 +129,12 @@ h3 {
   height: auto;
 }
 
-main:has(.games-page) {
+main:has(.games-page),
+main:has(.home-page) {
   background-image: none;
 }
 
-.games-page-bg {
+.page-bg {
   pointer-events: none;
   position: fixed;
   top: 0;
@@ -146,7 +147,7 @@ main:has(.games-page) {
   background-color: #07080c;
 }
 
-.games-page-bg-image {
+.page-bg-image {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -156,11 +157,11 @@ main:has(.games-page) {
   filter: brightness(0.38);
 }
 
-.games-page-bg-image-desktop {
+.page-bg-image-desktop {
   display: none;
 }
 
-.games-page-bg::after {
+.page-bg::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -168,16 +169,19 @@ main:has(.games-page) {
 }
 
 .games-page h2,
-.games-page p {
+.games-page p,
+.home-page h1,
+.home-page h2,
+.home-page p {
   text-shadow: 0 1px 12px rgba(7, 8, 12, 0.9);
 }
 
 @media (min-width: 1024px) {
-  .games-page-bg-image-mobile {
+  .page-bg-image-mobile {
     display: none;
   }
 
-  .games-page-bg-image-desktop {
+  .page-bg-image-desktop {
     display: block;
   }
 }
