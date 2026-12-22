@@ -1790,6 +1790,10 @@ async function loadLeaderboard(sortBy = 'spins') {
                                     <span class="stat-value">${totalSpins.toLocaleString()}</span>
                                 </div>
                                 <div class="leaderboard-stat">
+                                    <span class="stat-label">Wagered:</span>
+                                    <span class="stat-value">${totalWagered} ${getTokenLabel()}</span>
+                                </div>
+                                <div class="leaderboard-stat">
                                     <span class="stat-label">Won:</span>
                                     <span class="stat-value">${totalWon} ${getTokenLabel()}</span>
                                 </div>
