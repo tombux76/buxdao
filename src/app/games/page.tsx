@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { GameCard } from "@/components/ui/GameCard";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { CasinoGamesSection } from "@/components/games/CasinoGamesSection";
+import { GamesPageBackground } from "@/components/games/GamesPageBackground";
 import { games, pageMeta } from "@/content/site";
 import { buildPageMetadata } from "@/lib/seo";
 
@@ -13,7 +14,7 @@ export default function GamesPage() {
 
   return (
     <div className="games-page space-y-12">
-      <div className="games-page-bg" aria-hidden />
+      <GamesPageBackground />
       <SectionHeader
         eyebrow="Games"
         title="Play in the ecosystem"

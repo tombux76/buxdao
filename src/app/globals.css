@@ -136,15 +136,35 @@ main:has(.games-page) {
 .games-page-bg {
   pointer-events: none;
   position: fixed;
-  inset: 0;
+  top: 0;
+  left: 0;
   z-index: -10;
+  width: 100%;
+  height: 100vh;
+  height: 100lvh;
+  overflow: hidden;
   background-color: #07080c;
-  background-image:
-    linear-gradient(180deg, rgba(7, 8, 12, 0.58) 0%, rgba(7, 8, 12, 0.38) 42%, rgba(7, 8, 12, 0.62) 100%),
-    url("/games/bg-mobile.jpg");
-  background-position: center;
-  background-repeat: no-repeat;
-  background-size: cover;
+}
+
+.games-page-bg-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  filter: brightness(0.38);
+}
+
+.games-page-bg-image-desktop {
+  display: none;
+}
+
+.games-page-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(7, 8, 12, 0.42);
 }
 
 .games-page h2,
@@ -153,9 +173,11 @@ main:has(.games-page) {
 }
 
 @media (min-width: 1024px) {
-  .games-page-bg {
-    background-image:
-      linear-gradient(180deg, rgba(7, 8, 12, 0.5) 0%, rgba(7, 8, 12, 0.3) 42%, rgba(7, 8, 12, 0.55) 100%),
-      url("/games/bg-desktop.jpg");
+  .games-page-bg-image-mobile {
+    display: none;
+  }
+
+  .games-page-bg-image-desktop {
+    display: block;
   }
 }
