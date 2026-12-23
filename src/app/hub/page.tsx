@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Card } from "@/components/ui/Card";
+import { HubPageBackground } from "@/components/hub/HubPageBackground";
 import { HubAuthErrors } from "@/components/hub/HubAuthErrors";
 import { HubProfileCard } from "@/components/hub/HubProfileCard";
 import { HubClaimSection } from "@/components/hub/HubClaimSection";
@@ -14,7 +15,8 @@ export const metadata: Metadata = buildPageMetadata({ ...pageMeta.hub, path: "/h
 
 export default function HubPage() {
   return (
-    <div className="space-y-8">
+    <div className="hub-page space-y-8">
+      <HubPageBackground />
       <SectionHeader
         eyebrow="Holder Hub"
         title={hubContent.title}

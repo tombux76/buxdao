@@ -131,7 +131,8 @@ h3 {
 
 main:has(.games-page),
 main:has(.home-page),
-main:has(.collections-page) {
+main:has(.collections-page),
+main:has(.hub-page) {
   background-image: none;
 }
 
@@ -176,7 +177,10 @@ main:has(.collections-page) {
 .home-page p,
 .collections-page h2,
 .collections-page h3,
-.collections-page p {
+.collections-page p,
+.hub-page h2,
+.hub-page h3,
+.hub-page p {
   text-shadow: 0 1px 12px rgba(7, 8, 12, 0.9);
 }
 
