@@ -154,7 +154,7 @@ main:has(.home-page) {
   height: 100%;
   object-fit: cover;
   object-position: center;
-  filter: brightness(0.38);
+  filter: brightness(0.48);
 }
 
 .page-bg-image-desktop {
@@ -165,7 +165,7 @@ main:has(.home-page) {
   content: "";
   position: absolute;
   inset: 0;
-  background: rgba(7, 8, 12, 0.42);
+  background: rgba(7, 8, 12, 0.32);
 }
 
 .games-page h2,
