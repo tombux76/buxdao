@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { CollectionsPageBackground } from "@/components/collections/CollectionsPageBackground";
 import { CollectionCard, type CollectionTile } from "@/components/ui/CollectionCard";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { StakingLockInfo } from "@/components/staking/StakingLockInfo";
@@ -31,7 +32,8 @@ export default async function CollectionsPage() {
   });
 
   return (
-    <div className="space-y-8">
+    <div className="collections-page space-y-8">
+      <CollectionsPageBackground />
       <SectionHeader
         eyebrow="Collections"
         title="5 main NFT families"
