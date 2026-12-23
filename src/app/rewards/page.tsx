@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { SectionHeader } from "@/components/ui/SectionHeader";
+import { RewardsPageBackground } from "@/components/rewards/RewardsPageBackground";
 import { RewardsDashboard } from "@/components/rewards/RewardsDashboard";
 import { pageMeta } from "@/content/site";
 import { buildPageMetadata } from "@/lib/seo";
@@ -8,7 +9,8 @@ export const metadata: Metadata = buildPageMetadata({ ...pageMeta.rewards, path:
 
 export default function RewardsPage() {
   return (
-    <div className="space-y-8">
+    <div className="rewards-page space-y-8">
+      <RewardsPageBackground />
       <SectionHeader
         eyebrow="Daily rewards"
         title="Holder rewards"

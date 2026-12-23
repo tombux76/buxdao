@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Card } from "@/components/ui/Card";
+import { MerchPageBackground } from "@/components/merch/MerchPageBackground";
 import { MerchStore } from "@/components/merch/merch-store";
 import { merchContent, pageMeta } from "@/content/site";
 import { buildPageMetadata } from "@/lib/seo";
@@ -9,7 +10,8 @@ export const metadata: Metadata = buildPageMetadata({ ...pageMeta.merch, path: "
 
 export default function MerchPage() {
   return (
-    <div className="space-y-8">
+    <div className="merch-page space-y-8">
+      <MerchPageBackground />
       <SectionHeader
         eyebrow="Merch"
         title={merchContent.title}

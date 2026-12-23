@@ -132,7 +132,11 @@ h3 {
 main:has(.games-page),
 main:has(.home-page),
 main:has(.collections-page),
-main:has(.hub-page) {
+main:has(.hub-page),
+main:has(.merch-page),
+main:has(.empire-draw-page),
+main:has(.bux-page),
+main:has(.rewards-page) {
   background-image: none;
 }
 
@@ -180,7 +184,16 @@ main:has(.hub-page) {
 .collections-page p,
 .hub-page h2,
 .hub-page h3,
-.hub-page p {
+.hub-page p,
+.merch-page h2,
+.merch-page p,
+.empire-draw-page h2,
+.empire-draw-page p,
+.bux-page h2,
+.bux-page h3,
+.bux-page p,
+.rewards-page h2,
+.rewards-page p {
   text-shadow: 0 1px 12px rgba(7, 8, 12, 0.9);
 }
 

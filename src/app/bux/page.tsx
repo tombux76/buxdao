@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { BuxLeaderboardSection, type HolderRow } from "@/components/bux/BuxLeaderboardSection";
 import { BuxMetricsSection, type BuxMetricsDisplay } from "@/components/bux/BuxMetricsSection";
+import { BuxPageBackground } from "@/components/bux/BuxPageBackground";
 import { BuxRevenueSection } from "@/components/bux/BuxRevenueSection";
 
 export default function BuxPage() {
@@ -37,7 +38,8 @@ export default function BuxPage() {
   }, [viewType, collection]);
 
   return (
-    <div className="space-y-12">
+    <div className="bux-page space-y-12">
+      <BuxPageBackground />
       <BuxMetricsSection metrics={metrics} loading={loading && !metrics} />
       <BuxRevenueSection />
       <BuxLeaderboardSection
