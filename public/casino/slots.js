@@ -11,6 +11,10 @@ const SYMBOL_NAMES = ['Grapes', 'Cherry', 'Lemon', 'Orange', 'Watermelon', 'Star
 const SYMBOL_COUNTS = [8, 7, 6, 5, 4, 3, 2, 1]; // Total = 36
 const REEL_STRIP_LENGTH = 36;
 const REEL_VISIBLE_ROWS = 3;
+
+function reelVisibleRows() {
+    return window.innerWidth <= 720 || window.innerHeight <= 700 ? 1 : REEL_VISIBLE_ROWS;
+}
 const REEL_STRIP_COPIES = 3;
 // Rarities: Grapes 22.2%, Cherry 19.4%, Lemon 16.7%, Orange 13.9%, Watermelon 11.1%, Star 8.3%, Diamond 5.6%, Seven 2.8%
 
@@ -327,10 +331,11 @@ function initializeReels(done) {
                 }
             }
             
-            // Ensure minimum height
-            if (reelHeight < 100) {
-                reel.style.minHeight = '200px';
-                reelHeight = Math.max(reel.offsetHeight || reelHeight, 200);
+            // Keep the reel inside the cabinet instead of forcing a 200px overflow.
+            if (reelHeight < 40) {
+                const parent = reel.parentElement;
+                const parentHeight = parent ? (parent.offsetHeight || parent.clientHeight) : 0;
+                reelHeight = Math.max(reel.offsetHeight || reelHeight, parentHeight, 80);
             }
             
             const symbolHeight = fillReelStrip(strip, reelHeight);
@@ -928,7 +933,7 @@ function readStripTranslateY(strip) {
 }
 
 function symbolHeightForReel(reelHeight) {
-    return reelHeight / REEL_VISIBLE_ROWS;
+    return reelHeight / reelVisibleRows();
 }
 
 function reelOffsetForPosition(targetPosition, symbolHeight, reelHeight) {

@@ -3,7 +3,7 @@
 body.coinflip-page .coin-bezel {
     position: relative;
     display: flex;
-    align-items: center;
+    align-items: stretch;
     justify-content: center;
     width: 100%;
     height: 100%;
@@ -12,22 +12,27 @@ body.coinflip-page .coin-bezel {
 }
 
 body.coinflip-page .coin-stage {
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
     align-items: center;
-    justify-content: center;
-    gap: 18px;
+    justify-items: center;
+    gap: 12px;
     width: 100%;
     height: 100%;
     min-height: 0;
-    padding: 12px;
+    padding: 8px;
 }
 
 body.coinflip-page .coin-flip-wrapper {
     perspective: 900px;
-    width: min(42vh, 280px);
-    height: min(42vh, 280px);
-    flex: 0 1 auto;
+    height: 100%;
+    width: auto;
+    max-width: min(86%, 280px);
+    max-height: 100%;
+    aspect-ratio: 1 / 1;
+    flex: 0 0 auto;
+    min-width: 0;
+    min-height: 0;
 }
 
 body.coinflip-page .coin-spinner {
@@ -138,8 +143,18 @@ body.coinflip-page .btn-selection:disabled {
 
 @media (max-width: 720px) {
     body.coinflip-page .coin-flip-wrapper {
-        width: min(34vh, 180px);
-        height: min(34vh, 180px);
+        max-width: min(92%, 260px);
+        height: 100%;
+        width: auto;
+    }
+
+    body.coinflip-page .coin-stage {
+        gap: 8px;
+        padding: 6px;
+    }
+
+    body.coinflip-page .coin-pick {
+        gap: 6px;
     }
 
     body.coinflip-page .btn-selection {
@@ -160,27 +175,8 @@ body.coinflip-page .btn-selection:disabled {
         font-size: 12px;
     }
 
-    body.coinflip-page .cabinet-deck {
-        flex-direction: column;
-    }
-
-    body.coinflip-page .spin-dock {
-        flex: 0 0 72px;
-        width: 100%;
-    }
-
-    body.coinflip-page .spin-hint {
-        bottom: 8px;
-    }
-
     body.coinflip-page .cabinet-rail {
         grid-template-columns: 1fr 1fr;
-    }
-
-    body.coinflip-page .rail-actions {
-        grid-column: 1 / -1;
-        flex-direction: row;
-        width: 100%;
     }
 
     body.coinflip-page .stepper {

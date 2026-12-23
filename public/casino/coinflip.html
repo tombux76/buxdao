@@ -34,8 +34,8 @@
     <link rel="preload" as="image" href="images/bux-tails.png">
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="slots.css?v=8">
-    <link rel="stylesheet" href="slots-cabinet.css?v=15">
-    <link rel="stylesheet" href="coinflip-cabinet.css?v=5">
+    <link rel="stylesheet" href="slots-cabinet.css?v=17">
+    <link rel="stylesheet" href="coinflip-cabinet.css?v=6">
     <script src="https://unpkg.com/@solana/web3.js@1.98.4/lib/index.iife.min.js"></script>
     <script type="module">
         import('https://esm.sh/@solana/spl-token@0.3.9').then(splToken => {
@@ -174,12 +174,10 @@
                             <div class="rail-actions">
                                 <button id="purchase-flips" class="rail-btn rail-buy" type="button" disabled>Buy</button>
                                 <button id="withdraw-button" class="rail-btn rail-collect" type="button" disabled>Collect</button>
+                                <button id="flip-button" class="btn btn-spin spin-orb" type="button" disabled>FLIP</button>
                             </div>
+                            <span class="spin-hint">Pick a side</span>
                         </div>
-                    </div>
-                    <div class="spin-dock">
-                        <button id="flip-button" class="btn btn-spin spin-orb" type="button" disabled>FLIP</button>
-                        <span class="spin-hint">Pick a side</span>
                     </div>
                 </div>
             </div>

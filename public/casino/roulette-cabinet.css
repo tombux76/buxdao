@@ -134,7 +134,7 @@ body.roulette-page .roulette-center-bottom .roulette-outside-bet {
     }
 
     body.roulette-page .roulette-table-grid {
-        grid-template-columns: repeat(3, minmax(56px, 1fr));
+        grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 
     body.roulette-page .roulette-num,
@@ -158,27 +158,12 @@ body.roulette-page .roulette-center-bottom .roulette-outside-bet {
 }
 
 @media (max-width: 720px) {
-    body.roulette-page .cabinet-deck {
-        flex-direction: column;
-    }
-
-    body.roulette-page .spin-dock {
-        flex: 0 0 72px;
-        width: 100%;
-    }
-
     body.roulette-page .readout-value {
         font-size: 12px;
     }
 
     body.roulette-page .cabinet-rail {
         grid-template-columns: 1fr 1fr;
-    }
-
-    body.roulette-page .rail-actions {
-        grid-column: 1 / -1;
-        flex-direction: row;
-        width: 100%;
     }
 
     body.roulette-page .stepper {
@@ -241,16 +226,20 @@ body.roulette-page .roulette-center-bottom .roulette-outside-bet {
     body.roulette-page .roulette-chip-selector-wrap {
         padding: 2px 0;
         margin-bottom: 4px;
+        width: 100%;
+        overflow: hidden;
     }
 
     body.roulette-page .roulette-left-col .roulette-chip-selector {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
         max-width: 100%;
         gap: 3px;
     }
 
     body.roulette-page .roulette-left-col .roulette-chip {
-        width: clamp(20px, 6vw, 26px);
-        height: clamp(20px, 6vw, 26px);
+        width: clamp(18px, 5.4vw, 24px);
+        height: clamp(18px, 5.4vw, 24px);
         font-size: 8px;
     }
 
@@ -382,12 +371,17 @@ body.roulette-page .roulette-center-bottom .roulette-outside-bet {
         margin-bottom: 6px;
         padding: 6px 8px;
     }
+}
 
-    body.roulette-page .spin-dock {
-        flex-basis: 58px;
+@media (max-width: 767px) {
+    body.roulette-page .roulette-table-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        min-height: 0;
     }
 
-    body.roulette-page .spin-orb {
-        min-height: 58px;
+    body.roulette-page .roulette-num,
+    body.roulette-page .roulette-zero-cell,
+    body.roulette-page .roulette-outside-bet {
+        overflow: hidden;
     }
 }
