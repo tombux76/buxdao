@@ -13,7 +13,7 @@ const REEL_STRIP_LENGTH = 36;
 const REEL_VISIBLE_ROWS = 3;
 
 function reelVisibleRows() {
-    return window.innerWidth <= 720 || window.innerHeight <= 700 ? 1 : REEL_VISIBLE_ROWS;
+    return REEL_VISIBLE_ROWS;
 }
 const REEL_STRIP_COPIES = 3;
 // Rarities: Grapes 22.2%, Cherry 19.4%, Lemon 16.7%, Orange 13.9%, Watermelon 11.1%, Star 8.3%, Diamond 5.6%, Seven 2.8%
@@ -40,7 +40,7 @@ function getPayoutAmount(symbolIndex, costPerSpin) {
     return PAYOUT_MULTIPLIERS[symbolIndex] * costPerSpin;
 }
 
-const SPIN_COST = 100; // Default cost per spin
+const SPIN_COST = 5; // Default cost per spin
 const COST_OPTIONS = [5, 10, 25, 50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 1000];
 const MAX_COST_PER_SPIN = 1500; // Cap cost per spin to protect bank
 const MAX_SPINS_PER_PURCHASE = 500; // Max spins per purchase
@@ -261,9 +261,10 @@ document.addEventListener('DOMContentLoaded', () => {
         setupBackgroundMusic();
         loadGameStats(); // Load grand totals
         
-        // Set default cost per spin (100) and number of spins (10)
+        // Set default cost per spin (5) and number of spins (10)
         const costEl = document.getElementById('cost-per-spin');
         if (costEl) costEl.value = String(SPIN_COST);
+        if (typeof window.syncSlotSteppers === 'function') window.syncSlotSteppers();
         const spinsEl = document.getElementById('number-of-spins');
         if (spinsEl) spinsEl.value = '10';
         updateDisplay();

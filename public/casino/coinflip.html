@@ -34,7 +34,7 @@
     <link rel="preload" as="image" href="images/bux-tails.png">
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="slots.css?v=8">
-    <link rel="stylesheet" href="slots-cabinet.css?v=17">
+    <link rel="stylesheet" href="slots-cabinet.css?v=18">
     <link rel="stylesheet" href="coinflip-cabinet.css?v=6">
     <script src="https://unpkg.com/@solana/web3.js@1.98.4/lib/index.iife.min.js"></script>
     <script type="module">
@@ -139,11 +139,15 @@
                                 <button type="button" class="stepper-btn" data-dir="-1" aria-label="Lower bet">−</button>
                                 <div class="stepper-readout">
                                     <span class="stepper-kicker">Bet</span>
-                                    <span class="stepper-value" id="cost-per-flip-label">100</span>
+                                    <span class="stepper-value" id="cost-per-flip-label">5</span>
                                 </div>
                                 <button type="button" class="stepper-btn" data-dir="1" aria-label="Raise bet">+</button>
                                 <select id="cost-per-flip" class="control-select stepper-native" title="Cost per flip">
-                                    <option value="100" selected>100</option>
+                                    <option value="5" selected>5</option>
+                                    <option value="10">10</option>
+                                    <option value="25">25</option>
+                                    <option value="50">50</option>
+                                    <option value="100">100</option>
                                     <option value="200">200</option>
                                     <option value="300">300</option>
                                     <option value="400">400</option>
@@ -260,6 +264,6 @@
         })();
     </script>
     <script src="casino-player.js"></script>
-    <script src="coinflip.js?v=7"></script>
+    <script src="coinflip.js?v=8"></script>
 </body>
 </html>

@@ -33,7 +33,7 @@
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="slots.css?v=8">
     <link rel="stylesheet" href="roulette.css?v=3">
-    <link rel="stylesheet" href="slots-cabinet.css?v=17">
+    <link rel="stylesheet" href="slots-cabinet.css?v=18">
     <link rel="stylesheet" href="roulette-cabinet.css?v=5">
     <script src="https://unpkg.com/@solana/web3.js@1.98.4/lib/index.iife.min.js"></script>
     <script type="module">
@@ -237,14 +237,24 @@
                                 <button type="button" class="stepper-btn" data-dir="-1" aria-label="Lower chip cost">−</button>
                                 <div class="stepper-readout">
                                     <span class="stepper-kicker">Bet</span>
-                                    <span class="stepper-value" id="roulette-cost-per-chip-label-value">100</span>
+                                    <span class="stepper-value" id="roulette-cost-per-chip-label-value">5</span>
                                 </div>
                                 <button type="button" class="stepper-btn" data-dir="1" aria-label="Raise chip cost">+</button>
                                 <select id="roulette-cost-per-chip" class="control-select stepper-native" title="Cost per chip">
+                                    <option value="5" selected>5</option>
                                     <option value="10">10</option>
+                                    <option value="25">25</option>
                                     <option value="50">50</option>
-                                    <option value="100" selected>100</option>
+                                    <option value="100">100</option>
+                                    <option value="200">200</option>
+                                    <option value="300">300</option>
+                                    <option value="400">400</option>
                                     <option value="500">500</option>
+                                    <option value="600">600</option>
+                                    <option value="700">700</option>
+                                    <option value="800">800</option>
+                                    <option value="900">900</option>
+                                    <option value="1000">1000</option>
                                 </select>
                             </div>
                             <div class="stepper" data-select="roulette-num-chips">
@@ -357,6 +367,6 @@
         })();
     </script>
     <script src="casino-player.js"></script>
-    <script src="roulette.js?v=8"></script>
+    <script src="roulette.js?v=9"></script>
 </body>
 </html>

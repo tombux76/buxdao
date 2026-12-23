@@ -229,15 +229,15 @@ body.slots-page .slot-machine-main .reels-container {
                         <button type="button" class="stepper-btn" data-dir="-1" aria-label="Lower bet">−</button>
                         <div class="stepper-readout">
                             <span class="stepper-kicker">Bet</span>
-                            <span class="stepper-value" id="cost-per-spin-label">100</span>
+                            <span class="stepper-value" id="cost-per-spin-label">5</span>
                         </div>
                         <button type="button" class="stepper-btn" data-dir="1" aria-label="Raise bet">+</button>
                         <select id="cost-per-spin" class="control-select stepper-native" title="Cost per spin">
-                            <option value="5">5</option>
+                            <option value="5" selected>5</option>
                             <option value="10">10</option>
                             <option value="25">25</option>
                             <option value="50">50</option>
-                            <option value="100" selected>100</option>
+                            <option value="100">100</option>
                             <option value="200">200</option>
                             <option value="300">300</option>
                             <option value="400">400</option>
@@ -412,7 +412,7 @@ body.slots-page .slot-machine-main .reels-container {
             syncSlotSteppers();
         })();
     </script>
-    <link rel="stylesheet" href="slots-cabinet.css?v=17">
+    <link rel="stylesheet" href="slots-cabinet.css?v=18">
     <script src="https://unpkg.com/@solana/web3.js@1.98.4/lib/index.iife.min.js"></script>
     <script type="module">
         import('https://esm.sh/@solana/spl-token@0.3.9').then(splToken => {
@@ -423,6 +423,6 @@ body.slots-page .slot-machine-main .reels-container {
         });
     </script>
     <script src="casino-player.js"></script>
-    <script src="slots.js?v=17"></script>
+    <script src="slots.js?v=18"></script>
 </body>
 </html>

@@ -5,6 +5,8 @@ const TREASURY_WALLET = 'FYfLzXckAf2JZoMYBz2W4fpF9vejqpA6UFV17d1A7C75'; // BUX c
 const BUX_DECIMALS = 9;
 const KNUKL_DECIMALS = 6;
 const WIN_MULTIPLIER = 1.9;
+const COST_OPTIONS = [5, 10, 25, 50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 1000];
+const DEFAULT_COST_PER_FLIP = 5;
 const MAX_COST_PER_FLIP = 1500;
 const MAX_FLIPS_PER_PURCHASE = 500;
 const SOLSCAN_TX_BASE = 'https://solscan.io/tx/';
@@ -371,8 +373,7 @@ async function loadPlayerData() {
     if (data.costPerFlip != null && flipsRemaining > 0) {
       const costSelect = document.getElementById('cost-per-flip');
       if (costSelect) {
-        const opts = [100, 200, 300, 400, 500, 600, 700, 800, 900, 1000];
-        const nearest = opts.reduce((a, b) => Math.abs(b - data.costPerFlip) < Math.abs(a - data.costPerFlip) ? b : a);
+        const nearest = COST_OPTIONS.reduce((a, b) => Math.abs(b - data.costPerFlip) < Math.abs(a - data.costPerFlip) ? b : a);
         costSelect.value = String(nearest);
         if (typeof window.syncCoinSteppers === 'function') window.syncCoinSteppers();
       }
@@ -563,7 +564,7 @@ function spinCoinToResult(result) {
 
 async function doFlip() {
   if (isFlipping || flipsRemaining <= 0 || !selectedSide || !wallet) return;
-  const costPerFlip = parseInt(document.getElementById('cost-per-flip').value, 10) || 100;
+  const costPerFlip = parseInt(document.getElementById('cost-per-flip').value, 10) || DEFAULT_COST_PER_FLIP;
   isFlipping = true;
   updateButtonStates();
 
@@ -859,7 +860,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
   const costEl = document.getElementById('cost-per-flip');
   const flipsEl = document.getElementById('number-of-flips');
-  if (costEl) costEl.value = '100';
+  if (costEl) costEl.value = String(DEFAULT_COST_PER_FLIP);
   if (flipsEl) flipsEl.value = '10';
   if (typeof window.syncCoinSteppers === 'function') window.syncCoinSteppers();
   setCoinIdle('heads');

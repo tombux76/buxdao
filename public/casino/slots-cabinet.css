@@ -670,8 +670,8 @@ body.slots-page .reel.is-win {
     body.slots-page .symbol-image {
         width: auto !important;
         height: auto !important;
-        max-width: 100%;
-        max-height: 100%;
+        max-width: 92%;
+        max-height: 92%;
         object-fit: contain;
         transform: none;
     }

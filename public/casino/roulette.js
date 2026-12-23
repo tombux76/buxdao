@@ -16,7 +16,8 @@
     var TREASURY_WALLET = 'FYfLzXckAf2JZoMYBz2W4fpF9vejqpA6UFV17d1A7C75'; // BUX casino pool fallback
     var BUX_DECIMALS = 9;
     var KNUKL_DECIMALS = 6;
-    var ALLOWED_COST_PER_CHIP = [10, 50, 100, 500];
+    var ALLOWED_COST_PER_CHIP = [5, 10, 25, 50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 1000];
+    var DEFAULT_COST_PER_CHIP = 5;
     var ALLOWED_NUM_CHIPS = [10, 50, 100, 200, 500, 1000, 5000];
     /** Table bet chip sizes — min 1 so any chip balance can be fully staked. */
     var CHIP_DENOMINATIONS = [1, 5, 10, 25, 50, 100, 200];
@@ -792,8 +793,8 @@
                 costPerChip = data.costPerChip || 1;
                 unclaimedRewards = data.unclaimedRewards || 0;
                 var costInput = document.getElementById('roulette-cost-per-chip');
-                if (costInput) {
-                    var costToSet = ALLOWED_COST_PER_CHIP.indexOf(costPerChip) >= 0 ? costPerChip : 100;
+                if (costInput && chipBalance > 0) {
+                    var costToSet = ALLOWED_COST_PER_CHIP.indexOf(costPerChip) >= 0 ? costPerChip : DEFAULT_COST_PER_CHIP;
                     costInput.value = String(costToSet);
                     if (typeof window.syncRouletteSteppers === 'function') window.syncRouletteSteppers();
                 }
@@ -813,9 +814,9 @@
         if (chipBalance > 0) { showMessage({ title: 'Chips remaining', message: 'Use or collect your chips before buying more.', isError: true }); return; }
         var costEl = document.getElementById('roulette-cost-per-chip');
         var numEl = document.getElementById('roulette-num-chips');
-        var cost = parseFloat(costEl && costEl.value ? costEl.value : 100);
+        var cost = parseFloat(costEl && costEl.value ? costEl.value : DEFAULT_COST_PER_CHIP);
         var num = parseInt(numEl && numEl.value ? numEl.value : 500, 10);
-        if (ALLOWED_COST_PER_CHIP.indexOf(cost) < 0) cost = 100;
+        if (ALLOWED_COST_PER_CHIP.indexOf(cost) < 0) cost = DEFAULT_COST_PER_CHIP;
         if (ALLOWED_NUM_CHIPS.indexOf(num) < 0) num = 500;
         if (!cost || cost <= 0 || !num || num <= 0) { showMessage({ title: 'Invalid input', message: 'Please enter valid cost per chip and number of chips.', isError: true }); return; }
         var total = cost * num;
